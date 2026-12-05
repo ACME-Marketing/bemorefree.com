@@ -1,164 +1,113 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingButton from '../../components/BookingButton.astro';
+
+const people = [
+  { title: "You've tried everything", body: 'Therapy, coaching, books, apps, willpower. Some of it helped a bit. The thing is still there.' },
+  { title: "You're doing well, mostly", body: "Successful by most measures, and still tripping over the same thing. You'd like it handled, not managed." },
+  { title: "You don't want to be told", body: 'You want help, but not from someone who thinks they know your life better than you do.' },
+  { title: 'You just want to look', body: "You'd like to see what's actually there for yourself, without anyone else's agenda." },
+];
 ---
 
-<BaseLayout title="About Be More Free - Alternative to Traditional Therapy">
-  <!-- Hero Section -->
-  <section class="relative py-24 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
-    
-    <div class="container mx-auto px-4 relative z-10 text-center">
-      <h1 class="text-6xl md:text-7xl font-black text-gray-900 mb-8">
-        About <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Be More Free</span>
+<BaseLayout
+  title="About Be More Free | An Alternative to Therapy"
+  description="Be More Free offers the Neutral Zone process: an alternative to therapy for people who are tired of being told what their problems mean.">
+
+  <!-- Intro -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7">
+      <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">About Be More Free</p>
+      <h1 class="text-[2.75rem] leading-[1.02] sm:text-6xl font-extrabold text-balance">
+        Nobody else truly knows how it is for you.
       </h1>
-      <p class="text-2xl text-gray-700 max-w-3xl mx-auto">
-        We believe everyone deserves to find their own answers without someone else's 
-        agenda getting in the way.
-      </p>
-    </div>
-  </section>
-
-  <!-- Mission Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 max-w-5xl">
-      <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
-        <div>
-          <h2 class="text-4xl font-bold mb-6">Our Mission</h2>
-          <p class="text-xl text-gray-700 mb-6 leading-relaxed">
-            Be More Free exists to provide a genuine alternative to traditional therapy 
-            and coaching. We've seen too many people spend years in therapy with minimal 
-            results, exhausted from managing coping mechanisms that don't actually help.
-          </p>
-          <p class="text-xl text-gray-700 leading-relaxed">
-            That's why we developed the Neutral Zone process—a radically different approach 
-            that helps people see themselves clearly and make real changes, often in hours 
-            instead of years.
-          </p>
-        </div>
-        <div class="bg-gradient-to-br from-primary-100 to-accent-100 rounded-2xl p-8">
-          <h3 class="text-2xl font-bold mb-4">Why "Be More Free"?</h3>
-          <p class="text-gray-700 leading-relaxed">
-            Because that's what actually happens when you have space to examine your own 
-            material without interference. You become more free from old patterns, more 
-            free from others' expectations, more free to make your own choices.
-          </p>
-        </div>
-      </div>
-
-      <!-- Values Section -->
-      <div class="mb-20">
-        <h2 class="text-4xl font-bold text-center mb-12">What We Stand For</h2>
-        
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="text-center">
-            <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
-              1
-            </div>
-            <h3 class="text-2xl font-bold mb-4">Your Wisdom Matters</h3>
-            <p class="text-gray-600">
-              You already have the answers within you. You just need the right space 
-              to find them—without someone else's interpretations getting in the way.
-            </p>
-          </div>
-          
-          <div class="text-center">
-            <div class="w-20 h-20 bg-gradient-to-br from-accent-500 to-accent-700 rounded-2xl flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
-              2
-            </div>
-            <h3 class="text-2xl font-bold mb-4">No One Above You</h3>
-            <p class="text-gray-600">
-              We reject the traditional model where the practitioner is the expert 
-              and you're the patient. In our process, no one has altitude over you.
-            </p>
-          </div>
-          
-          <div class="text-center">
-            <div class="w-20 h-20 bg-gradient-to-br from-primary-600 to-accent-600 rounded-2xl flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">
-              3
-            </div>
-            <h3 class="text-2xl font-bold mb-4">Real Results, Fast</h3>
-            <p class="text-gray-600">
-              We're not interested in keeping you in sessions for years. 
-              Our goal is to help you find what you're looking for as quickly as possible.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Who We Serve -->
-      <div class="mb-20">
-        <h2 class="text-4xl font-bold mb-8">Who We Serve</h2>
-        
-        <div class="bg-gradient-to-r from-gray-50 to-white rounded-2xl p-8 border-l-4 border-primary-500">
-          <p class="text-xl text-gray-700 mb-6 leading-relaxed">
-            Be More Free serves people who are frustrated with traditional approaches to 
-            personal growth. Our clients include:
-          </p>
-          
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="flex items-start space-x-3">
-              <span class="text-primary-500 text-xl mt-1">•</span>
-              <p class="text-gray-700">
-                <strong>The Frustrated Seeker:</strong> You've tried therapy, coaching, 
-                self-help books, and meditation apps, but still feel stuck
-              </p>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="text-primary-500 text-xl mt-1">•</span>
-              <p class="text-gray-700">
-                <strong>The High Performer:</strong> You're successful but sabotaging 
-                yourself and want efficient, real change
-              </p>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="text-primary-500 text-xl mt-1">•</span>
-              <p class="text-gray-700">
-                <strong>The Therapy Skeptic:</strong> You want help but distrust 
-                traditional therapeutic approaches
-              </p>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="text-primary-500 text-xl mt-1">•</span>
-              <p class="text-gray-700">
-                <strong>The Truth Seeker:</strong> You're ready to look at what's 
-                actually there, without someone else's agenda
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- The Difference -->
-      <div class="text-center mb-20">
-        <h2 class="text-4xl font-bold mb-8">The Be More Free Difference</h2>
-        <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12">
-          We're not another therapy practice or coaching business. We're pioneers of a 
-          completely different approach—one that actually helps you be more free.
+      <div class="mt-8 space-y-5 text-lg sm:text-xl leading-relaxed text-ink/80">
+        <p>
+          That's the whole reason Be More Free exists. Most help starts with someone else deciding
+          what's wrong with you. Generalities like "you just don't want it badly enough" may work for
+          some people. They certainly don't work for everyone.
         </p>
-        
-        <a href="/neutral-zone" 
-           class="bg-gradient-to-r from-primary-600 to-accent-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 inline-flex items-center">
-          Learn About Our Process
-          <span class="ml-2">→</span>
-        </a>
+        <p>
+          Here, you name what you'd like to handle, in your own words, and I help you look at it.
+          You decide what it means and when it's handled. The process is called the Neutral Zone.
+        </p>
+      </div>
+    </div>
+    <figure class="md:col-span-4 md:col-start-9">
+      <img src="/images/bmf-logo-2014.png" alt="Be More Free logo: a head in profile with a spiral, and the words Find out who you really are." width="1997" height="1000" class="w-full h-auto" />
+    </figure>
+  </section>
+
+  <!-- Why the name -->
+  <section class="bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10">
+      <h2 class="md:col-span-5 text-paper text-4xl sm:text-5xl leading-[1.08]">Why "Be More Free"?</h2>
+      <div class="md:col-span-6 md:col-start-7 space-y-5 text-lg leading-relaxed text-paper/80">
+        <p>
+          A lot of people describe their trouble as fighting with their own mind. That makes sense.
+          Underneath most of it is some decision or rule a person put in place themselves, in conflict
+          with another one they also put there, and many of those rules aren't obvious anymore.
+        </p>
+        <p class="text-paper">
+          When you see what you put there, you're free to do whatever you like with it. More free of
+          old patterns, of other people's expectations, of the fight. That's the name.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-24 bg-gradient-to-br from-primary-50 to-accent-50">
-    <div class="container mx-auto px-4 text-center">
-      <h2 class="text-4xl md:text-5xl font-black mb-6">
-        Ready to Be More Free?
-      </h2>
-      <p class="text-xl text-gray-700 mb-10 max-w-2xl mx-auto">
-        Experience the difference for yourself with a free 30-minute trial session.
+  <!-- Who comes -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="max-w-2xl mb-12">
+      <h2 class="text-4xl sm:text-5xl">Who comes here</h2>
+      <p class="mt-4 text-lg text-ink/75 leading-relaxed">
+        Executives, athletes, homemakers, healthcare professionals, salespeople. Usually one of these:
       </p>
-      <BookingButton 
-        type="free"
-        text="Book Your Free Trial"
-        className="bg-gradient-to-r from-primary-600 to-accent-500 text-white px-10 py-5 rounded-full text-xl font-bold hover:shadow-lg transform hover:scale-105 transition-all duration-300 inline-flex items-center" />
+    </div>
+    <ul class="grid md:grid-cols-2 gap-x-14 border-t border-ink/20">
+      {people.map((p) => (
+        <li class="py-8 border-b border-ink/20">
+          <h3 class="text-2xl">{p.title}</h3>
+          <p class="mt-2 text-ink/75 leading-relaxed">{p.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- How we differ -->
+  <section class="bg-sand border-y border-ink/15">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-3 gap-12">
+      <div>
+        <h3 class="text-2xl">No one above you</h3>
+        <p class="mt-3 text-ink/75 leading-relaxed">You're not a patient and I'm not the expert on your life. Only your looking can sort anything out.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl">Hours, not years</h3>
+        <p class="mt-3 text-ink/75 leading-relaxed">No ongoing plan to keep you coming back. Plenty of people handle something they've carried for years in an hour or two.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl">You're the boss</h3>
+        <p class="mt-3 text-ink/75 leading-relaxed">You choose what we take up, how long we go, and when it's handled. Come back whenever you like, or don't.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-16 flex flex-col sm:flex-row gap-6 sm:items-center justify-between">
+    <p class="font-serif text-2xl max-w-xl">Want the details? Here's how a session actually works.</p>
+    <a href="/neutral-zone" class="font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-ink">How it works</a>
+  </section>
+
+  <!-- Closing -->
+  <section class="bg-rust text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 md:flex md:items-end md:justify-between gap-10">
+      <h2 class="text-white text-4xl sm:text-6xl font-extrabold leading-[1.02] max-w-3xl text-balance">
+        Find out who you really are.
+      </h2>
+      <div class="mt-8 md:mt-0 shrink-0">
+        <BookingButton type="free" text="Book your free session"
+          className="bg-paper text-ink px-7 py-4 text-lg font-semibold hover:bg-white transition-colors" />
+        <p class="mt-3 text-sm text-white/80">30 minutes. No obligation.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>

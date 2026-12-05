@@ -178,7 +178,6 @@ Unlike traditional therapy that often involves years of talking with minimal res
    - Photo and background
    - Philosophy section
    - Years of service delivery
-   - Licensed Psychedelic Facilitator credential
 
 5. **Legal Pages**
    - Privacy Policy (confidential unless compelled by law)

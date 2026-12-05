@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingButton from '../../components/BookingButton.astro';
+import { graphQLClient, gql } from '../../lib/graphql';
+import { normalizeSlug, formatDate, calculateReadingTime } from '../../lib/utils.js';
+
+export async function getStaticPaths() {
+  const GET_FILTERED_POST_SLUGS = gql`
+    query GetFilteredPostSlugs {
+      posts(first: 100, where: { tagSlugIn: ["bemorefree", "all"] }) {
+        nodes {
+          uri
+        }
+      }
+    }
+  `;
+  const data = await graphQLClient.request(GET_FILTERED_POST_SLUGS);
+  return data.posts.nodes.map((post) => ({
+    params: { slug: normalizeSlug(post.uri) },
+  }));
+}
+
+const GET_SINGLE_POST = gql`
+  query GetSinglePost($uri: String!) {
+    postBy(uri: $uri) {
+      title
+      content
+      excerpt
+      date
+      featuredImage {
+        node {
+          sourceUrl
+          altText
+          mediaDetails {
+            width
+            height
+          }
+        }
+      }
+      tags {
+        nodes {
+          name
+          slug
+        }
+      }
+    }
+  }
+`;
+
+const { slug } = Astro.params;
+const uri = `/${slug}/`;
+
+let post = null;
+let allPosts = [];
+
+try {
+  const data = await graphQLClient.request(GET_SINGLE_POST, { uri });
+  post = data.postBy;
+
+  // Fetch filtered posts to determine previous/next and sidebar
+  const GET_FILTERED_POSTS = gql`
+    query GetFilteredPosts {
+      posts(first: 100, where: { tagSlugIn: ["bemorefree", "all"] }) {
+        nodes {
+          title
+          uri
+          date
+          tags {
+            nodes {
+              slug
+            }
+          }
+        }
+      }
+    }
+  `;
+  const allPostsData = await graphQLClient.request(GET_FILTERED_POSTS);
+  allPosts = allPostsData.posts.nodes;
+
+} catch (error) {
+  console.error("Error fetching post or all posts:", error);
+}
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+
+// Calculate reading time and format date
+const readingTime = calculateReadingTime(post.content);
+const postDate = formatDate(post.date);
+
+// Logic for previous/next posts and sidebar
+const currentPostIndex = allPosts.findIndex(p => p.uri === uri);
+const prevPost = currentPostIndex > 0 ? allPosts[currentPostIndex - 1] : null;
+const nextPost = currentPostIndex < allPosts.length - 1 ? allPosts[currentPostIndex + 1] : null;
+
+const sidebarPosts = allPosts.filter(p => p.uri !== uri).slice(0, 5);
+---
+
+<BaseLayout title={`${post.title} | Be More Free`}>
+  <article class="max-w-3xl mx-auto px-5 sm:px-8 pt-10 pb-16 md:pt-14">
+    <nav aria-label="Breadcrumb" class="mb-10 text-sm">
+      <a href="/blog" class="font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-ink">All writing</a>
+    </nav>
+
+    <header class="mb-10">
+      <h1 class="font-serif text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
+        {post.title}
+      </h1>
+      <p class="mt-5 text-sm text-ink/60">
+        <time datetime={post.date}>{postDate}</time>
+        <span aria-hidden="true"> · </span>
+        <span>{readingTime} min read</span>
+        {post.tags && post.tags.nodes.length > 0 && (
+          <>
+            <span aria-hidden="true"> · </span>
+            <span class="text-rust">{post.tags.nodes[0].name}</span>
+          </>
+        )}
+      </p>
+    </header>
+
+    {post.featuredImage && post.featuredImage.node && (
+      <figure class="mb-10">
+        <img
+          src={post.featuredImage.node.sourceUrl}
+          alt={post.featuredImage.node.altText || post.title}
+          width={post.featuredImage.node.mediaDetails.width}
+          height={post.featuredImage.node.mediaDetails.height}
+          class="w-full h-auto"
+        />
+      </figure>
+    )}
+
+    <div class="prose" set:html={post.content} />
+  </article>
+
+  <!-- Previous / next -->
+  {(prevPost || nextPost) && (
+    <nav aria-label="More posts" class="max-w-3xl mx-auto px-5 sm:px-8 pb-16">
+      <div class="grid sm:grid-cols-2 border-y border-ink/20">
+        {prevPost ? (
+          <a href={`/blog/${normalizeSlug(prevPost.uri)}`} class="group block py-6 sm:pr-8">
+            <span class="block text-sm text-ink/60">Previous</span>
+            <span class="block mt-1 font-serif text-xl font-semibold group-hover:underline underline-offset-4 decoration-rust">{prevPost.title}</span>
+          </a>
+        ) : <span class="hidden sm:block"></span>}
+        {nextPost && (
+          <a href={`/blog/${normalizeSlug(nextPost.uri)}`} class="group block py-6 border-t sm:border-t-0 sm:border-l border-ink/20 sm:pl-8 sm:text-right">
+            <span class="block text-sm text-ink/60">Next</span>
+            <span class="block mt-1 font-serif text-xl font-semibold group-hover:underline underline-offset-4 decoration-rust">{nextPost.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+
+  <!-- More writing -->
+  {sidebarPosts.length > 0 && (
+    <section class="max-w-3xl mx-auto px-5 sm:px-8 pb-20 md:pb-28">
+      <h2 class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">More writing</h2>
+      <ul class="border-t border-ink/20">
+        {sidebarPosts.map((p) => (
+          <li class="border-b border-ink/20">
+            <a href={`/blog/${normalizeSlug(p.uri)}`} class="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6 py-5">
+              <span class="font-serif text-xl font-semibold group-hover:underline underline-offset-4 decoration-rust">{p.title}</span>
+              {p.date && (
+                <time datetime={p.date} class="text-sm text-ink/60 shrink-0">{formatDate(p.date)}</time>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6">
+        <a href="/blog" class="font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-ink">See all writing</a>
+      </p>
+    </section>
+  )}
+
+  <!-- Closing -->
+  <section class="bg-rust text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 md:flex md:items-end md:justify-between gap-10">
+      <h2 class="text-white font-serif text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight max-w-2xl text-balance">
+        Reading about it only goes so far. Have a look for yourself.
+      </h2>
+      <div class="mt-8 md:mt-0 shrink-0">
+        <BookingButton type="free" text="Book your free session"
+          className="bg-paper text-ink px-7 py-4 text-lg font-semibold hover:bg-white transition-colors" />
+        <p class="mt-3 text-sm text-white/80">30 minutes. Free. No obligation.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,370 +1,207 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+// Voice drawn from Wayne's own writing on the old bemorefree.com and his client briefing.
 import BookingButton from '../components/BookingButton.astro';
 
-// For now, we'll use placeholder content until blog integration is ready
-const testimonials = [
-  {
-    quote: "After years of talk therapy, I finally conquered my fear of public speaking in a couple of hours. Wow!",
-    author: "Sarah M.",
-    role: "Marketing Executive"
-  },
-  {
-    quote: "Anxiety no longer rules my life.",
-    author: "Marcus T.",
-    role: "Tech Founder"
-  },
-  {
-    quote: "I had so many work arounds and coping skills it was exhausting. So glad I found the Neutral Zone.",
-    author: "Jamie R.",
-    role: "Creative Director"
-  }
+const rules = [
+  { title: 'No one has altitude over you', body: "I don't know something about you that you don't. I ask questions; only your looking can sort anything out.", slug: 'no-altitude' },
+  { title: 'Your words are the truth', body: 'Call it "the black-footed collywobbles" if you like. If it means something to you, we can take it up, in your words.', slug: 'truth' },
+  { title: 'Hours, not years', body: "No set session length. We work until you're satisfied, and we stop. Plenty of people sort out something they've carried for years in an hour or two.", slug: 'hours-not-years' },
+  { title: 'No advice. None.', body: "No words of wisdom, no interpretations, no next steps. I'll help you look, and nothing more. You're welcome.", slug: 'find-answers' },
+  { title: 'Anything personal', body: "Something you've got that you don't want, or something you want that you don't have. It doesn't have to make sense to anyone but you.", slug: 'complete-acceptance' },
+  { title: 'No labels, no forms', body: 'No diagnosis, no intake paperwork, no months of getting to know each other. You name it, and we start.', slug: 'no-prerequisites' },
 ];
 
-const differentiators = [
-  {
-    icon: "🎯",
-    title: "No One Has Altitude Over You",
-    description: "The facilitator doesn't evaluate, interpret, or direct. You explore what YOU want to explore.",
-    slug: "no-altitude"
-  },
-  {
-    icon: "💯",
-    title: "Everything You Say is Truth",
-    description: "No challenging your reality or telling you what you 'really' mean. Your experience is valid.",
-    slug: "truth"
-  },
-  {
-    icon: "⚡",
-    title: "Hours, Not Years",
-    description: "Stop managing symptoms with endless coping mechanisms. Address what's actually there.",
-    slug: "hours-not-years"
-  },
-  {
-    icon: "🧭",
-    title: "Find Your Own Answers",
-    description: "No advice, no frameworks, no predetermined paths. Your wisdom emerges with space.",
-    slug: "find-answers"
-  },
-  {
-    icon: "🤝",
-    title: "Complete Acceptance",
-    description: "Examine ALL parts of yourself—even the ones you hate—without judgment.",
-    slug: "complete-acceptance"
-  },
-  {
-    icon: "🚀",
-    title: "No Prerequisites",
-    description: "No forms, no diagnosis, no 'therapeutic relationship' to build. Just start looking.",
-    slug: "no-prerequisites"
-  }
+const testimonials = [
+  { quote: 'After years of talk therapy, I finally conquered my fear of public speaking in a couple of hours. Wow!', author: 'Sarah M.', role: 'Marketing Executive' },
+  { quote: 'Anxiety no longer rules my life.', author: 'Marcus T.', role: 'Tech Founder' },
+  { quote: 'I had so many workarounds and coping skills it was exhausting. So glad I found the Neutral Zone.', author: 'Jamie R.', role: 'Creative Director' },
+];
+
+const faqs = [
+  { q: 'Is this therapy?', a: "No, and I'm not a therapist. It's an alternative to therapy. Therapy assumes you need something you don't have, and I don't think that's true. You already have what it takes to be free of whatever's bothering you; you may just need some help finding it. That's my job: I ask questions and guide you to look at what you already have." },
+  { q: 'How long is a session?', a: "There isn't a set time. Some sessions are 20 or 30 minutes, others an hour or more. When we reach a good place to stop, I'll ask you. You decide." },
+  { q: 'How many sessions will I need?', a: "You decide that. Some people have a list of things they'd like to handle, others just one or two. After a session, go live your life and see how things are. Come back any time. You're the boss." },
+  { q: "What if nothing pops up when I look?", a: "That's just fine. I have lots of questions and we'll keep going. Sometimes a lot pops up on one question, so I'll ask it again until there's nothing else to see." },
+  { q: "What if I don't know what to take up?", a: "Most people have something bugging them: \"I get angry too often.\" \"Why do I keep making the same mistake?\" It can also be something you want, like an athlete who wants to stop getting nervous before a match. If you're not happy with it, we can take it up." },
 ];
 ---
 
-<BaseLayout title="Be More Free - Finally Stop Being Stuck">
-  <!-- Hero Section with Dynamic Gradient -->
-  <section class="relative min-h-[45vh] flex items-center justify-center overflow-hidden">
-    <!-- Animated gradient background -->
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-accent-600"></div>
-    
-    <!-- Geometric patterns -->
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full mix-blend-overlay filter blur-3xl animate-float"></div>
-      <div class="absolute bottom-0 right-0 w-96 h-96 bg-accent-300 rounded-full mix-blend-overlay filter blur-3xl animate-float" style="animation-delay: 3s;"></div>
-    </div>
-    
-    <div class="container mx-auto px-4 text-center relative z-10 py-20">
-      <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
-        Tried <span class="text-accent-300">EVERYTHING?</span><br />
-        Look For Yourself<br /> Maybe <span class="text-accent-300">Change Your Life</span>
-      </h1>
-      <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-        Years of therapies with nothing much to show for it? The Neutral Zone process 
-        helps you find real answers in hours, not years—without someone else's agenda.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <BookingButton 
-          type="free"
-          className="group bg-white text-primary-700 px-8 py-4 rounded-full text-lg font-bold hover:bg-accent-400 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center" />
-        <a href="/neutral-zone" 
-           class="bg-transparent text-white px-8 py-4 rounded-full text-lg font-bold border-2 border-white/50 hover:bg-white/10 hover:border-white transition-all duration-300">
-          How It Works
-        </a>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Be More Free | Stop Fighting With Your Mind">
 
-  <!-- Problem/Solution Section -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
-            Stop <span class="text-red-500">Wasting Time</span> on What Doesn't Work
+      <!-- Hero -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 md:pt-20 md:pb-28 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+        <div class="md:col-span-7">
+          <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">The Neutral Zone process</p>
+          <h1 class="font-serif text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-balance">
+            Stop fighting with your mind.
+          </h1>
+          <p class="mt-7 text-lg sm:text-xl leading-relaxed max-w-xl text-ink/80">
+            Maybe it's the nerves around new people, a habit you can't shake, or a mind that
+            won't switch off at night. Whatever it is, you already have what it takes to be free
+            of it. You may just need a little help finding your way there, and that's where I come in. I'll
+            ask you a few simple questions and help you look, nothing more.
+          </p>
+          <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <BookingButton type="free" text="Book your free 30-minute session"
+              className="bg-rust text-white px-7 py-4 text-lg font-semibold hover:bg-rust-dark transition-colors" />
+            <a href="/neutral-zone" class="font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-ink">How a session works</a>
+          </div>
+          <p class="mt-5 text-sm text-ink/60">Free. No forms, no diagnosis, no obligation.</p>
+        </div>
+
+        <figure class="md:col-span-5">
+          <img src="/images/wayne.jpg" alt="Wayne Sheppard"
+            width="900" height="900" class="w-full aspect-[4/5] object-cover object-top" />
+          <figcaption class="mt-3 text-sm text-ink/70">
+            <span class="font-semibold text-ink">Wayne Sheppard.</span> Helping people have a look for over 30 years.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- The problem, in the words people actually use -->
+      <section class="bg-ink text-paper">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12">
+          <div class="md:col-span-6">
+            <h2 class="text-paper font-serif text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight">
+              Only you know what it's like to be you.
+            </h2>
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-paper/80">
+              <p>
+                We're told that with enough willpower, or faith, or wanting it badly enough,
+                we can change anything about ourselves. Then there's advice, labels, and
+                years of someone explaining what your feelings "really" mean.
+              </p>
+              <p>
+                Some of that works for some people, some of the time. Nobody else truly knows
+                how it is for you. That's why I don't guess.
+              </p>
+            </div>
+          </div>
+          <ul class="md:col-span-5 md:col-start-8 space-y-6 font-serif text-2xl sm:text-[1.7rem] leading-snug text-paper" aria-label="Things people say">
+            <li class="border-l-2 border-ember pl-5">"Why do I get so nervous meeting new people?"</li>
+            <li class="border-l-2 border-ember pl-5">"I fell for the same kind of partner again. When will I learn?"</li>
+            <li class="border-l-2 border-ember pl-5">"I just wish my mind would stop so I could sleep."</li>
+            <li class="border-l-2 border-ember pl-5">"Why do I always choke on the ninth hole?"</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Looking vs thinking: the socks -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-5">
+          <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-4">The whole idea</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">What color are your socks?</h2>
+        </div>
+        <div class="md:col-span-6 md:col-start-7 text-lg leading-relaxed space-y-5 text-ink/85">
+          <p>You could try to <em>remember</em> getting dressed this morning. You could <em>think</em> about what you probably put on; maybe you have a system.</p>
+          <p>Or you could just have a look.</p>
+          <p class="text-ink font-medium">
+            That's the difference. My part is to ask questions. Your part is to look and see
+            what pops up. No explaining, no working it out, and I'll never ask you why.
+            It's the seeing of it that gets the job done.
+          </p>
+        </div>
+      </section>
+
+      <!-- Rules -->
+      <section class="border-t border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+          <div class="max-w-2xl mb-14">
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight">What I do, and what I won't.</h2>
+            <p class="mt-4 text-lg text-ink/75">There are plenty of people who'll happily tell you what to do. I'm not one of them.</p>
+          </div>
+          <ol class="grid md:grid-cols-2 gap-x-14 border-t border-ink/20">
+            {rules.map((p, i) => (
+              <li class="border-b border-ink/20">
+                <a href={`/principles/${p.slug}`} class="group flex gap-6 py-8">
+                  <span class="font-serif text-2xl text-rust tabular-nums w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="block font-serif text-2xl font-semibold group-hover:underline underline-offset-4 decoration-2 decoration-rust">{p.title}</span>
+                    <span class="block mt-2 text-ink/75 leading-relaxed">{p.body}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="border-y border-ink/15 bg-sand">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+          <h2 class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-10">What clients say</h2>
+          <figure>
+            <blockquote class="font-serif text-3xl sm:text-5xl leading-[1.15] font-semibold tracking-tight max-w-4xl">
+              &ldquo;{testimonials[0].quote}&rdquo;
+            </blockquote>
+            <figcaption class="mt-6 text-ink/70">{testimonials[0].author}, {testimonials[0].role}</figcaption>
+          </figure>
+          <div class="mt-16 grid md:grid-cols-2 gap-10 md:gap-14">
+            {testimonials.slice(1).map((t) => (
+              <figure class="border-l-2 border-rust pl-6">
+                <blockquote class="font-serif text-2xl leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption class="mt-4 text-sm text-ink/70">{t.author}, {t.role}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p class="mt-14 text-ink/80 max-w-3xl leading-relaxed">
+            Executives, athletes, homemakers, healthcare professionals, salespeople. All kinds of
+            people, all kinds of things they wanted handled.
+          </p>
+          <p class="mt-3 text-sm text-ink/60 max-w-2xl">Names changed for privacy. Your experience is the only measure that counts.</p>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight mb-14">How it works</h2>
+        <ol class="grid md:grid-cols-3 gap-12">
+          <li>
+            <p class="font-serif text-6xl text-rust/80 leading-none">1</p>
+            <h3 class="mt-5 text-xl font-semibold">Name it, your way</h3>
+            <p class="mt-2 text-ink/75 leading-relaxed">Book a free 30-minute session and tell me what you'd like to take up, in your own words. I'll use your words.</p>
+          </li>
+          <li>
+            <p class="font-serif text-6xl text-rust/80 leading-none">2</p>
+            <h3 class="mt-5 text-xl font-semibold">Have a look</h3>
+            <p class="mt-2 text-ink/75 leading-relaxed">I ask, you look, and you let me know what pops up. Sometimes nothing does, and that's just fine.</p>
+          </li>
+          <li>
+            <p class="font-serif text-6xl text-rust/80 leading-none">3</p>
+            <h3 class="mt-5 text-xl font-semibold">You say when it's handled</h3>
+            <p class="mt-2 text-ink/75 leading-relaxed">We stop when you're satisfied. Then go live your life and see how things are. You're the boss.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="max-w-3xl mx-auto px-5 sm:px-8 pb-20 md:pb-28">
+        <h2 class="font-serif text-4xl font-semibold tracking-tight mb-8">Fair questions</h2>
+        <div class="border-t border-ink/20">
+          {faqs.map((f) => (
+            <details class="group border-b border-ink/20 py-6">
+              <summary class="flex justify-between items-center gap-6 cursor-pointer list-none text-xl font-semibold">
+                {f.q}
+                <span class="text-rust text-2xl group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-4 text-ink/80 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="bg-rust text-white">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 md:flex md:items-end md:justify-between gap-10">
+          <h2 class="text-white font-serif text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight max-w-3xl text-balance">
+            Find out who you really are.
           </h2>
-          <p class="text-xl text-gray-600">
-            You've tried everything, but you're still struggling with the same problems
-          </p>
-        </div>
-        
-        <div class="grid md:grid-cols-2 gap-8 mb-16">
-          <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 border-2 border-red-200">
-            <h3 class="text-2xl font-bold mb-6 text-red-900">What You've Been Doing</h3>
-            <ul class="space-y-4">
-              <li class="flex items-start">
-                <span class="text-red-500 mr-3 text-xl">✗</span>
-                <span class="text-gray-700">Years of weekly therapy sessions</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-red-500 mr-3 text-xl">✗</span>
-                <span class="text-gray-700">Endless coping mechanisms to manage</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-red-500 mr-3 text-xl">✗</span>
-                <span class="text-gray-700">Being told what your problems "really" mean</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-red-500 mr-3 text-xl">✗</span>
-                <span class="text-gray-700">Following someone else's framework</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-red-500 mr-3 text-xl">✗</span>
-                <span class="text-gray-700">Still stuck with the same issues</span>
-              </li>
-            </ul>
-          </div>
-          
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border-2 border-green-200">
-            <h3 class="text-2xl font-bold mb-6 text-green-900">What Actually Works</h3>
-            <ul class="space-y-4">
-              <li class="flex items-start">
-                <span class="text-green-500 mr-3 text-xl">✓</span>
-                <span class="text-gray-700">Find your own answers in hours</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-green-500 mr-3 text-xl">✓</span>
-                <span class="text-gray-700">Actually resolve issues, not manage them</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-green-500 mr-3 text-xl">✓</span>
-                <span class="text-gray-700">Your truth is taken as truth, period</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-green-500 mr-3 text-xl">✓</span>
-                <span class="text-gray-700">No one's agenda but your own</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-green-500 mr-3 text-xl">✓</span>
-                <span class="text-gray-700">Real freedom from what's been holding you back</span>
-              </li>
-            </ul>
+          <div class="mt-8 md:mt-0 shrink-0">
+            <BookingButton type="free" text="Book your free session"
+              className="bg-paper text-ink px-7 py-4 text-lg font-semibold hover:bg-white transition-colors" />
+            <p class="mt-3 text-sm text-white/80">30 minutes. Free. No obligation.</p>
           </div>
         </div>
-        
-        <div class="text-center">
-          <p class="text-2xl font-bold text-gray-900">
-            It's time to try something that <span class="text-primary-600">actually works</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- What Makes Us Different - Card Grid -->
-  <section class="py-16 bg-gray-50 relative">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-12">
-        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">
-          The <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Neutral Zone</span> Process
-        </h2>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          A radically different approach that helps you be more free
-        </p>
-      </div>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-        {differentiators.map((item, index) => (
-          <a href={`/principles/${item.slug}`} class="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 overflow-hidden cursor-pointer">
-            <!-- Gradient overlay on hover -->
-            <div class="absolute inset-0 bg-gradient-to-br from-primary-50 to-accent-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
-            <div class="relative z-10">
-              <div class="text-4xl mb-3">{item.icon}</div>
-              <h3 class="text-xl font-bold mb-2 text-gray-900 group-hover:text-primary-700 transition-colors">
-                {item.title}
-              </h3>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works - Visual Process -->
-  <section class="py-16 bg-white relative overflow-hidden">
-    <div class="container mx-auto px-4 relative z-10">
-      <h2 class="text-4xl md:text-5xl font-black text-center text-gray-900 mb-12">
-        How to <span class="text-accent-500">Be More Free</span>
-      </h2>
-      
-      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <div class="text-center group">
-          <div class="relative inline-block mb-6">
-            <div class="w-24 h-24 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl flex items-center justify-center text-white text-4xl font-black shadow-xl group-hover:shadow-2xl transition-shadow">
-              1
-            </div>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Book a Free Trial</h3>
-          <p class="text-gray-600">
-            Experience the Neutral Zone process with a free 30-minute session. 
-            No commitment, no pressure.
-          </p>
-        </div>
-        
-        <div class="text-center group">
-          <div class="relative inline-block mb-6">
-            <div class="w-24 h-24 bg-gradient-to-br from-accent-500 to-accent-700 rounded-2xl flex items-center justify-center text-white text-4xl font-black shadow-xl group-hover:shadow-2xl transition-shadow">
-              2
-            </div>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Explore What's There</h3>
-          <p class="text-gray-600">
-            In a completely neutral space, examine whatever you want to look at. 
-            Your pace, your direction.
-          </p>
-        </div>
-        
-        <div class="text-center group">
-          <div class="relative inline-block mb-6">
-            <div class="w-24 h-24 bg-gradient-to-br from-primary-600 to-accent-600 rounded-2xl flex items-center justify-center text-white text-4xl font-black shadow-xl group-hover:shadow-2xl transition-shadow">
-              3
-            </div>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Make Your Own Choices</h3>
-          <p class="text-gray-600">
-            Discover your own truth and decide what to do with it. 
-            No one else's agenda—just yours.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials with Modern Cards -->
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
-      <h2 class="text-4xl md:text-5xl font-black text-center text-gray-900 mb-3">
-        Real People. <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Real Freedom.</span>
-      </h2>
-      <p class="text-xl text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-        They stopped being stuck and started being free
-      </p>
-      
-      <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {testimonials.map((testimonial, index) => (
-          <div class="group relative">
-            <!-- Background card -->
-            <div class="absolute inset-0 bg-gradient-to-br from-primary-100 to-accent-100 rounded-2xl transform rotate-2 group-hover:rotate-3 transition-transform duration-300"></div>
-            
-            <!-- Main card -->
-            <div class="relative bg-white p-6 rounded-2xl shadow-xl">
-              <div class="mb-4">
-                <svg class="w-10 h-10 text-accent-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                </svg>
-              </div>
-              <p class="text-gray-700 mb-4 italic">
-                {testimonial.quote}
-              </p>
-              <div class="border-t pt-3">
-                <p class="font-bold text-gray-900 text-sm">{testimonial.author}</p>
-                <p class="text-xs text-gray-600">{testimonial.role}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section with Bold Gradient -->
-  <section class="py-20 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-accent-600"></div>
-    
-    <!-- Animated shapes -->
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl animate-float"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-300 rounded-full mix-blend-overlay filter blur-3xl animate-float" style="animation-delay: 2s;"></div>
-    </div>
-    
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
-        Ready to Stop Being Stuck?
-      </h2>
-      <p class="text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto">
-        Your first 30-minute Neutral Zone session is free. Find out what happens 
-        when you have actual space to look at what's keeping you stuck.
-      </p>
-      <BookingButton 
-        type="free"
-        text="Book Your Free Session Now"
-        className="group bg-white text-primary-700 px-10 py-5 rounded-full text-xl font-bold hover:bg-accent-400 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center" />
-    </div>
-  </section>
-
-  <!-- FAQ Section with Expandable Cards -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <h2 class="text-4xl md:text-5xl font-black text-center text-gray-900 mb-12">
-        Common <span class="text-accent-500">Questions</span>
-      </h2>
-      
-      <div class="max-w-4xl mx-auto space-y-4">
-        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 border-l-4 border-primary-500">
-          <h3 class="text-xl font-bold mb-3 flex items-center">
-            <span class="text-primary-500 mr-3">•</span>
-            Is this therapy?
-          </h3>
-          <p class="text-gray-700 leading-relaxed">
-            No. The Neutral Zone process is not therapy, counseling, or medical treatment. 
-            It's a completely different approach where you explore your own material 
-            without evaluation or interpretation from anyone else.
-          </p>
-        </div>
-        
-        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 border-l-4 border-accent-500">
-          <h3 class="text-xl font-bold mb-3 flex items-center">
-            <span class="text-accent-500 mr-3">•</span>
-            How is this different from coaching?
-          </h3>
-          <p class="text-gray-700 leading-relaxed">
-            Coaches typically guide you toward goals and offer strategies. 
-            In Neutral Zone sessions, the facilitator offers no guidance, advice, or direction. 
-            You find your own answers in a truly neutral space.
-          </p>
-        </div>
-        
-        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 border-l-4 border-primary-500">
-          <h3 class="text-xl font-bold mb-3 flex items-center">
-            <span class="text-primary-500 mr-3">•</span>
-            What if I don't know what to talk about?
-          </h3>
-          <p class="text-gray-700 leading-relaxed">
-            That's perfectly fine. You can explore that feeling itself, or anything else 
-            that comes up. There's no wrong way to use your time in the Neutral Zone.
-          </p>
-        </div>
-      </div>
-      
-      <div class="text-center mt-8">
-        <a href="/neutral-zone" class="text-primary-600 hover:text-primary-700 font-bold text-lg inline-flex items-center group">
-          Learn more about the Neutral Zone process
-          <span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
+      </section>
 </BaseLayout>

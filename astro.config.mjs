@@ -16,7 +16,6 @@ export default defineConfig({
         'https://bemorefree.com/about/',
         'https://bemorefree.com/neutral-zone/',
         'https://bemorefree.com/facilitator/',
-        'https://bemorefree.com/blog/',
         'https://bemorefree.com/booking/free-trial/',
         'https://bemorefree.com/booking/session/',
       ],

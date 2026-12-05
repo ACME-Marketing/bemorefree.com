@@ -13,7 +13,7 @@ const { ebookTitle, ...attrs } = Astro.props;
   name="ebook-download"
   method="POST"
   action="/thank-you"
-  class="bg-white p-8 rounded-2xl shadow-lg border"
+  class="border border-ink/20 bg-paper p-6 sm:p-8"
   {...attrs}
 >
   <div class="hidden" aria-hidden="true">
@@ -23,31 +23,36 @@ const { ebookTitle, ...attrs } = Astro.props;
     </label>
   </div>
 
-  <h3 class="text-2xl font-bold mb-4">Download "{ebookTitle}"</h3>
-  <p class="text-gray-600 mb-6">
-    Enter your email below to get your free copy and take the first step towards understanding the Neutral Zone.
+  <h2 class="font-serif text-2xl font-semibold">Get "{ebookTitle}"</h2>
+  <p class="mt-2 text-ink/75 leading-relaxed">
+    Put in your email and I'll send you a free copy.
   </p>
-  
-  <div class="mb-4">
-    <label for="email" class="sr-only">Email Address</label>
-    <input 
-      type="email" 
-      id="email" 
-      name="email" 
-      placeholder="you@example.com" 
+
+  <div class="mt-6">
+    <label for="email" class="block text-sm font-semibold mb-2">Email address</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="you@example.com"
+      autocomplete="email"
       required
-      class="w-full px-4 py-3 rounded-lg border-gray-300 focus:ring-primary-500 focus:border-primary-500 transition"
+      aria-describedby="email-hint"
+      class="peer w-full border border-ink/30 bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink [&:user-invalid]:border-rust [&:user-invalid]:ring-1 [&:user-invalid]:ring-rust"
     />
+    <p id="email-hint" class="mt-2 text-sm text-ink/60 peer-[&:user-invalid]:text-rust peer-[&:user-invalid]:font-medium">
+      Please use a valid email address, like you@example.com.
+    </p>
   </div>
-  
-  <button 
-    type="submit" 
-    class="w-full bg-primary-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-primary-700 transition-all duration-300 transform hover:scale-105"
+
+  <button
+    type="submit"
+    class="mt-6 w-full bg-rust text-white px-7 py-4 text-lg font-semibold hover:bg-rust-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-rust"
   >
-    Download Now
+    Send me the ebook
   </button>
 
-  <p class="text-xs text-gray-500 mt-4">
+  <p class="mt-4 text-xs text-ink/60 leading-relaxed">
     By submitting your email, you agree to receive the ebook and occasional updates from Be More Free. You can unsubscribe at any time.
   </p>
 </form>

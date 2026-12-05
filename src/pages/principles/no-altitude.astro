@@ -1,261 +1,120 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingButton from '../../components/BookingButton.astro';
+
+const rules = [
+  { n: '01', title: 'No one has altitude over you', slug: 'no-altitude' },
+  { n: '02', title: 'Your words are the truth', slug: 'truth' },
+  { n: '03', title: 'Hours, not years', slug: 'hours-not-years' },
+  { n: '04', title: 'No advice. None.', slug: 'find-answers' },
+  { n: '05', title: 'Anything personal', slug: 'complete-acceptance' },
+  { n: '06', title: 'No labels, no forms', slug: 'no-prerequisites' },
+];
+const others = rules.filter((r) => r.slug !== 'no-altitude');
+
+const inSession = [
+  { title: 'You pick what we take up', body: 'A fear, a work situation, something that keeps happening, something from twenty years ago. I bring questions, not an agenda.' },
+  { title: 'Nothing gets graded', body: "Your thoughts and feelings don't get sorted into healthy or unhealthy, right or wrong. They're just what's there." },
+  { title: 'What you see stands', body: "Whatever comes to mind when I ask a question, I don't run it through a theory or tell you what it means. You saw it. That's enough." },
+  { title: 'You say when it\'s handled', body: "When it looks like a good place to stop, I'll ask you. You decide." },
+];
 ---
 
-<BaseLayout title="No One Has Altitude Over You - Be More Free">
-  <!-- Hero Section -->
-  <section class="relative py-23 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
-    
-    <!-- Decorative elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-accent-200/20 to-transparent rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-primary-200/20 to-transparent rounded-full blur-3xl"></div>
-    
-    <div class="container mx-auto px-4 relative z-10">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="text-6xl mb-6">🎯</div>
-        <h1 class="text-5xl md:text-6xl font-black text-gray-900 mb-8 leading-tight">
-          No One Has <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Altitude</span> Over You
-        </h1>
-        <p class="text-2xl text-gray-700 mb-6 leading-relaxed">
-          The facilitator doesn't evaluate, interpret, judge, or direct. You explore what YOU want to explore.
-        </p>
-        <nav class="text-primary-600 hover:text-primary-700 transition-colors">
-          <a href="/booking/free-trial" class="inline-flex items-center">
-            ← Back 
-          </a>
-        </nav>
-      </div>
-    </div>
-  </section>
+<BaseLayout
+  title="No One Has Altitude Over You | Be More Free"
+  description="I don't know something about you that you don't. In a Neutral Zone session I ask questions and you look. No evaluating, no interpreting, no judging.">
 
-  <!-- Main Content -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 max-w-4xl">
-      <!-- Core Principle -->
-      <div class="mb-16">
-        <h2 class="text-4xl font-black mb-8 text-gray-900">
-          What Does "No Altitude" Mean?
-        </h2>
-        
-        <div class="bg-gradient-to-br from-primary-50 to-accent-50 rounded-2xl p-8 mb-8">
-          <p class="text-xl text-gray-700 mb-6 leading-relaxed">
-            In most therapeutic or coaching relationships, there's an implicit hierarchy. The professional 
-            is positioned as the expert who knows better than you about your own experience. They evaluate 
-            your thoughts, interpret your words, and guide you toward their understanding of what you need.
-          </p>
-          
-          <p class="text-xl text-gray-700 leading-relaxed">
-            In the Neutral Zone, this dynamic doesn't exist. The facilitator has no altitude over you—no 
-            superior position from which to judge, direct, or interpret. You are the expert on your own experience.
-          </p>
-        </div>
-      </div>
-
-      <!-- How This is Different -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          How This Differs from Traditional Approaches
-        </h3>
-        
-        <div class="grid md:grid-cols-2 gap-8">
-          <div class="bg-gradient-to-br from-red-50 to-orange-50 border border-red-200 rounded-xl p-6">
-            <h4 class="text-xl font-semibold mb-4 text-red-900 flex items-center">
-              <span class="text-red-500 mr-3 text-2xl">✗</span>
-              Traditional Approach
-            </h4>
-            <ul class="space-y-3 text-gray-700">
-              <li>"I think what you really mean is..."</li>
-              <li>"Have you considered that this might be about..."</li>
-              <li>"Let me help you understand what's happening"</li>
-              <li>"Based on my experience, you should..."</li>
-              <li>"This sounds like a pattern of..."</li>
-            </ul>
-          </div>
-          
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6">
-            <h4 class="text-xl font-semibold mb-4 text-green-900 flex items-center">
-              <span class="text-green-500 mr-3 text-2xl">✓</span>
-              Neutral Zone Approach
-            </h4>
-            <ul class="space-y-3 text-gray-700">
-              <li>"What would you like to look at today?"</li>
-              <li>"What would you call that (something that's bothering you today)?"</li>
-              <li>"How does that feel to you?"</li>
-              <li>"Is that something you should look at today?"</li>
-              <li>Complete acceptance of your direction</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- What This Means for You -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          What This Means for Your Session
-        </h3>
-        
-        <div class="space-y-6">
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🧭</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">You Set the Direction</h4>
-                <p class="text-gray-700">
-                  Want to explore a fear or dread? A work situation? Some recurring issue in life? Something from your past? 
-                  The choice is entirely yours. No agenda is imposed.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🚫</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">No Evaluation or Judgment</h4>
-                <p class="text-gray-700">
-                  Your thoughts, feelings, and experiences aren't categorized as healthy/unhealthy, 
-                  right/wrong, or productive/unproductive. They're simply what's there.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🎯</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">Your Pace, Your Depth</h4>
-                <p class="text-gray-700">
-                  Whether you want to stay on the surface or dive deep, whether you want to 
-                  explore for 5 minutes or the full session—it's up to you.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">💡</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">Your Insights Are Valid</h4>
-                <p class="text-gray-700">
-                  When you have a realization or insight, it's not filtered through someone 
-                  else's theoretical framework. Your understanding stands on its own.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Why This Matters -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          Why This Creates Real Change
-        </h3>
-        
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-8">
-          <p class="text-lg text-gray-700 mb-6 leading-relaxed">
-            When no one has altitude over you, something remarkable happens: you stop performing for 
-            an external authority and start exploring authentically. You're not trying to give the 
-            "right" answer or meet someone else's expectations.
-          </p>
-          
-          <p class="text-lg text-gray-700 mb-6 leading-relaxed">
-            This authentic exploration allows you to encounter material you might never access when 
-            you're being guided, evaluated, or interpreted. Your own wisdom emerges when it's given 
-            genuine space to do so.
-          </p>
-          
-          <p class="text-lg text-gray-700 leading-relaxed">
-            The changes that come from this kind of authentic exploration tend to be lasting because 
-            they come from you—not from someone else's understanding of what you need.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Related Principles -->
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4 max-w-4xl">
-      <h3 class="text-2xl font-bold mb-8 text-center text-gray-900">
-        Other Neutral Zone Principles
-      </h3>
-      
-      <div class="grid md:grid-cols-2 gap-4">
-        <a href="/principles/truth" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">💯</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Everything You Say is Truth</h4>
-              <p class="text-sm text-gray-600">Your experience is valid, period</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/hours-not-years" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">⚡</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Hours, Not Years</h4>
-              <p class="text-sm text-gray-600">Address what's actually there</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/find-answers" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">🧭</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Find Your Own Answers</h4>
-              <p class="text-sm text-gray-600">Your wisdom emerges with space</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/complete-acceptance" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">🤝</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Complete Acceptance</h4>
-              <p class="text-sm text-gray-600">Examine all parts without judgment</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/no-prerequisites" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">🚀</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">No Prerequisites</h4>
-              <p class="text-sm text-gray-600">Just start looking</p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="py-24 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-accent-600"></div>
-    
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
-        Experience What "No Altitude" Feels Like
-      </h2>
-      <p class="text-xl text-white/90 mb-10 max-w-3xl mx-auto">
-        Your first 30-minute Neutral Zone session is free. Discover what happens 
-        when you're truly the expert on your own experience.
+  <!-- Intro -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-24">
+    <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">Rule 01 of 06</p>
+    <h1 class="font-serif text-[2.6rem] leading-[1.04] sm:text-6xl font-extrabold tracking-tight text-balance max-w-4xl">
+      No one has altitude over you
+    </h1>
+    <div class="mt-8 max-w-3xl space-y-5 text-lg sm:text-xl leading-relaxed text-ink/80">
+      <p>
+        I don't know something about you that you don't. I've been helping people have a look
+        since 1994, and I still have no idea what someone's going to find until they find it.
       </p>
-      <BookingButton 
-        type="free"
-        text="Book Your Free Trial Session"
-        className="group bg-white text-primary-700 px-12 py-6 rounded-full text-xl font-bold hover:bg-accent-400 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center" />
+      <p>
+        So I don't sit above you with a theory about what's wrong. I ask questions, you look,
+        and you tell me what pops up. I steer the looking. I never steer what you find.
+      </p>
+      <p>
+        That's what I mean by altitude. Plenty of people have it over you: experts, bosses,
+        well-meaning friends. In a session, nobody does. You're the boss.
+      </p>
+    </div>
+  </section>
+
+  <!-- What you won't hear -->
+  <section class="bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12">
+      <div class="md:col-span-5">
+        <h2 class="text-paper font-serif text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight">
+          Things you won't hear from me.
+        </h2>
+        <p class="mt-8 text-lg leading-relaxed text-paper/80">
+          I've got nothing against people who say these things. Most of them mean well. But each
+          one puts someone else's idea of you ahead of your own, and then you end up looking at
+          their idea instead of at your life.
+        </p>
+      </div>
+      <ul class="md:col-span-6 md:col-start-7 space-y-6 font-serif text-2xl sm:text-[1.7rem] leading-snug text-paper" aria-label="Things you won't hear from me">
+        <li class="border-l-2 border-ember pl-5">"I think what you really mean is..."</li>
+        <li class="border-l-2 border-ember pl-5">"This sounds like a pattern of..."</li>
+        <li class="border-l-2 border-ember pl-5">"Have you considered this might really be about..."</li>
+        <li class="border-l-2 border-ember pl-5">"Based on my experience, you should..."</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- In a session -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight mb-12">What this means in a session</h2>
+    <ol class="border-t border-ink/20 max-w-4xl">
+      {inSession.map((item, i) => (
+        <li class="border-b border-ink/20 flex gap-6 py-7">
+          <span class="font-serif text-2xl text-rust tabular-nums w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+          <span>
+            <span class="block font-serif text-2xl font-semibold">{item.title}</span>
+            <span class="block mt-2 text-ink/75 leading-relaxed">{item.body}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10 max-w-3xl text-ink/70 leading-relaxed">
+      I'm not a therapist, and this isn't therapy. I'm not here to assess you. I'm here to help you look.
+    </p>
+  </section>
+
+  <!-- More rules -->
+  <section class="border-t border-ink/15">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-8">
+      <h2 class="md:col-span-4 font-serif text-3xl font-semibold tracking-tight">More of how I work</h2>
+      <ul class="md:col-span-7 md:col-start-6 border-t border-ink/20">
+        {others.map((r) => (
+          <li class="border-b border-ink/20">
+            <a href={`/principles/${r.slug}`} class="group flex gap-6 py-5">
+              <span class="font-serif text-xl text-rust tabular-nums w-8 shrink-0">{r.n}</span>
+              <span class="font-serif text-xl font-semibold group-hover:underline underline-offset-4 decoration-2 decoration-rust">{r.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="bg-rust text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 md:flex md:items-end md:justify-between gap-10">
+      <h2 class="text-white font-serif text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight max-w-3xl text-balance">
+        Nobody above you. Just a good look.
+      </h2>
+      <div class="mt-8 md:mt-0 shrink-0">
+        <BookingButton type="free" text="Book your free session"
+          className="bg-paper text-ink px-7 py-4 text-lg font-semibold hover:bg-white transition-colors" />
+        <p class="mt-3 text-sm text-white/80">30 minutes. Free. No obligation.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -1,208 +1,166 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingButton from '../../components/BookingButton.astro';
+
+const words = [
+  {
+    word: 'Unwanted',
+    body: 'Something you object to.',
+    example: '"I want to stop feeling nervous all the time for no reason."',
+  },
+  {
+    word: 'Personal',
+    body: "It's to do with you. We can't take up the politics in Washington, but we can take up how the politics in Washington make you feel.",
+    example: '"Every time the news comes on, my jaw clenches."',
+  },
+  {
+    word: 'Condition',
+    body: "Something you can give a name to. Nobody else needs to know what the name means. If it means something to you, that's good enough.",
+    example: '"I get the black-footed collywobbles every time I hear that song."',
+  },
+];
+
+const steps = [
+  { title: 'You name it', body: "Tell me what you'd like to take up, in your own words. I'll use your words, exactly as you said them. No forms, no history, no diagnosis." },
+  { title: 'I ask, you look', body: "I ask a question. You have a look and see what pops up. You don't have to explain it, work it out, or tell me all about it. Just let me know when you've looked." },
+  { title: 'Sometimes I ask again', body: "There's often more on the same question, so I'll ask it again until there's nothing else to see. If nothing pops up, that's just fine. We keep going." },
+  { title: 'You say when it’s handled', body: "There's no set length. When it looks like a good place to stop, I'll ask you. You decide. Then go live your life and see how things are." },
+];
 ---
 
-<BaseLayout title="The Neutral Zone - Be More Free">
-  <!-- Hero Section -->
-  <section class="relative py-19 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
-    
-    <!-- Decorative elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-accent-200/20 to-transparent rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-primary-200/20 to-transparent rounded-full blur-3xl"></div>
-    
-    <div class="container mx-auto px-4 relative z-10">
-      <p class="text-center text-xl text-primary-600 font-medium mb-4">Be More Free presents</p>
-      <h1 class="text-6xl md:text-7xl font-black text-center text-gray-900 mb-8">
-        The <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Neutral Zone</span> Approach
-      </h1>
-      <p class="text-2xl text-center text-gray-700 max-w-4xl mx-auto leading-relaxed">
-        A radically different approach where you examine your own material 
-        in a completely neutral space—without evaluation, interpretation, 
-        or someone else's agenda.
+<BaseLayout
+  title="How It Works | The Neutral Zone Process | Be More Free"
+  description="An alternative to therapy: I ask questions, you have a look and see what pops up, and you decide when it's handled. No advice, no interpretation, no diagnosis.">
+
+  <!-- Intro -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-24">
+    <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">The Neutral Zone process</p>
+    <h1 class="text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl font-extrabold max-w-4xl text-balance">
+      My part is to ask questions. Your part is to look.
+    </h1>
+    <div class="mt-8 grid md:grid-cols-2 gap-8 text-lg sm:text-xl leading-relaxed text-ink/80">
+      <p>
+        Here's what that means. You tell me something about yourself you'd like to change, in your
+        own words. Then I ask you simple questions about it, one at a time. You don't have to think
+        up an answer. You just notice whatever comes to mind: a picture, a feeling, a moment from
+        years ago, or sometimes nothing at all. That's what I mean by "what pops up."
+      </p>
+      <p>
+        You don't have to explain it to me, and I won't tell you what it means or ask you why.
+        People are often surprised by what they see when they look this way. It's the seeing of it
+        that gets the job done.
       </p>
     </div>
   </section>
 
-  <!-- Main Content -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 max-w-5xl">
-      <!-- Intro Section -->
-      <div class="mb-20">
-        <h2 class="text-4xl md:text-5xl font-black mb-8 text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-700">
-          Not Therapy.  Not Coaching.<br />
-          Something Else Entirely.
-        </h2>
-        
-        <p class="text-xl text-gray-700 mb-8 leading-relaxed">
-          At Be More Free, we use the Neutral Zone exclusively because traditional approaches 
-          weren't working. For decades, people have been told that healing takes years, that they need 
-          expert guidance, and that someone else knows better than they do about their own experience.
-        </p>
-        
-        <p class="text-xl text-gray-700 leading-relaxed">
-          The Neutral Zone takes a completely different approach—one that helps you truly be more free.
-        </p>
+  <!-- Socks -->
+  <section class="bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <p class="text-sm font-semibold tracking-[0.14em] uppercase text-ember mb-4">Looking, not thinking</p>
+        <h2 class="text-paper text-4xl sm:text-5xl leading-[1.08]">What color are your socks?</h2>
       </div>
-
-      <!-- The Problem - Visual Cards -->
-      <div class="mb-20">
-        <h3 class="text-3xl font-bold mb-8 flex items-center">
-          <span class="text-accent-500 mr-4">⚠️</span>
-          The Problem with Traditional Approaches
-        </h3>
-        
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-          {[
-            "Someone else sets the agenda and decides what's important",
-            "Your experience gets interpreted through their frameworks",
-            "You're taught to manage symptoms instead of examining what's actually there",
-            "Progress is measured by their standards, not yours",
-            "Years may go by with minimal real change"
-          ].map((problem) => (
-            <div class="bg-gradient-to-br from-red-50 to-orange-50 border border-red-200 rounded-xl p-6 flex items-start space-x-4">
-              <span class="text-red-500 text-2xl flex-shrink-0">✗</span>
-              <p class="text-gray-700">{problem}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- The Neutral Zone Difference -->
-      <div class="mb-20">
-        <h3 class="text-3xl font-bold mb-8 flex items-center">
-          <span class="text-primary-500 mr-4">✨</span>
-          The Neutral Zone Difference
-        </h3>
-        
-        <div class="bg-gradient-to-br from-primary-50 to-accent-50 rounded-2xl p-8 md:p-12 mb-8">
-          <p class="text-xl text-gray-700 mb-6 leading-relaxed">
-            In Neutral Zone sessions at Be More Free, the facilitator has no altitude over you. 
-            They don't evaluate, interpret, or direct. Everything you say is taken 
-            as truth for that session. You explore what YOU want to explore.
+      <ol class="md:col-span-6 md:col-start-7 space-y-8 text-lg leading-relaxed">
+        <li class="flex gap-5">
+          <span class="font-serif text-2xl text-ember w-6 shrink-0">1</span>
+          <p class="text-paper/80">You could try to <em>remember</em> getting dressed and what color socks you decided to wear.</p>
+        </li>
+        <li class="flex gap-5">
+          <span class="font-serif text-2xl text-ember w-6 shrink-0">2</span>
+          <p class="text-paper/80">You could <em>think</em> about what socks you probably put on. Maybe you have a system.</p>
+        </li>
+        <li class="flex gap-5">
+          <span class="font-serif text-2xl text-ember w-6 shrink-0">3</span>
+          <p class="text-paper">
+            Or you could just have a look. Nothing to remember, nothing to figure out. You see your
+            socks directly, and what color they are. That's what I'll ask you to do with every question.
           </p>
-          
-          <p class="text-xl text-gray-700 leading-relaxed">
-            This creates a genuinely neutral space where your own wisdom can emerge—often 
-            leading to insights and changes that years of traditional approaches couldn't achieve. 
-            It's how you become more free.
-          </p>
-        </div>
-      </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      <!-- What Happens in a Session -->
-      <div class="mb-20">
-        <h3 class="text-3xl font-bold mb-8 flex items-center">
-          <span class="text-accent-500 mr-4">🎯</span>
-          What Happens in a Neutral Zone Session?
-        </h3>
-        
-        <div class="grid gap-4">
-          {[
-            {
-              icon: "🧭",
-              title: "You decide what to examine",
-              description: "There's no predetermined track or agenda"
-            },
-            {
-              icon: "🌟",
-              title: "The facilitator creates neutral space",
-              description: "Without adding their own material or interpretations"
-            },
-            {
-              icon: "🚶",
-              title: "You explore at your own pace",
-              description: "While being gently prompted with new questions that often lead to seeing what's been hidden. Boom."
-            },
-            {
-              icon: "💡",
-              title: "Your discoveries are entirely your own",
-              description: "Your choices emerge from your own wisdom"
-            },
-            {
-              icon: "🎯",
-              title: "No homework or frameworks",
-              description: "No 'right' way to do it—just your way"
-            }
-          ].map((item) => (
-            <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 hover:shadow-lg transition-all duration-300 flex items-start space-x-4">
-              <span class="text-3xl">{item.icon}</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-1">{item.title}</h4>
-                <p class="text-gray-600">{item.description}</p>
-              </div>
-            </div>
-          ))}
+  <!-- What you can take up -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="max-w-2xl mb-12">
+      <h2 class="text-4xl sm:text-5xl">What can you take up?</h2>
+      <p class="mt-4 text-lg text-ink/75 leading-relaxed">
+        Pretty much anything personal: something you've got that you don't want, or something you
+        want that you don't have. I call it an unwanted personal condition. Here's what I mean by that.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10 md:gap-12 border-t border-ink/20 pt-10">
+      {words.map((w) => (
+        <div>
+          <h3 class="text-3xl text-rust">{w.word}</h3>
+          <p class="mt-3 text-ink/80 leading-relaxed">{w.body}</p>
+          <p class="mt-4 font-serif text-lg leading-snug border-l-2 border-rust pl-4">{w.example}</p>
         </div>
-      </div>
+      ))}
+    </div>
+    <p class="mt-12 text-lg text-ink/80 max-w-3xl leading-relaxed">
+      It doesn't have to be a problem, either. Athletes come to stop getting nervous before a match.
+      It doesn't need to make sense or matter to anyone but you.
+    </p>
+  </section>
 
-      <!-- Is This Right for You -->
-      <div class="mb-20" id="what-to-expect">
-        <h3 class="text-3xl font-bold mb-8 flex items-center">
-          <span class="text-primary-500 mr-4">🤔</span>
-          Is the Neutral Zone Right for You?
-        </h3>
-        
-        <p class="text-xl text-gray-700 mb-8">
-          The Neutral Zone approach works especially well for people who:
-        </p>
-        
-        <div class="grid md:grid-cols-2 gap-4 mb-12">
-          {[
-            "Are tired of being told what their experience 'really' means",
-            "Have tried multiple approaches without lasting results",
-            "Want to examine difficult material without judgment",
-            "Trust their own wisdom when given actual space",
-            "Are ready to stop managing symptoms and look at what's there",
-            "Want to be more free in their life"
-          ].map((item) => (
-            <div class="flex items-center space-x-3 bg-gradient-to-r from-primary-50 to-accent-50 rounded-lg p-4">
-              <span class="text-primary-500 text-xl">✓</span>
-              <p class="text-gray-700">{item}</p>
-            </div>
-          ))}
-        </div>
-
-        <!-- Important Note -->
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-8">
-          <div class="flex items-start space-x-4">
-            <span class="text-amber-500 text-3xl">⚡</span>
+  <!-- A session -->
+  <section id="what-to-expect" class="bg-sand border-y border-ink/15 scroll-mt-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+      <h2 class="text-4xl sm:text-5xl mb-12">What a session is like</h2>
+      <ol class="grid md:grid-cols-2 gap-x-14 border-t border-ink/20">
+        {steps.map((s, i) => (
+          <li class="flex gap-6 py-8 border-b border-ink/20">
+            <span class="font-serif text-2xl text-rust tabular-nums w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
             <div>
-              <p class="font-bold text-gray-900 mb-2 text-xl">Important Note:</p>
-              <p class="text-gray-700 text-lg">
-                The Neutral Zone approach is not therapy, counseling, or medical treatment. 
-                It's not a replacement for medical care if you need it. 
-                It's simply a space to examine your own material without interference, 
-                offered by Be More Free as an alternative approach to personal transformation.
-              </p>
+              <h3 class="text-2xl">{s.title}</h3>
+              <p class="mt-2 text-ink/75 leading-relaxed">{s.body}</p>
             </div>
-          </div>
-        </div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-12 grid md:grid-cols-3 gap-8 text-ink/80 leading-relaxed">
+        <p><span class="font-semibold text-ink">Where.</span> By phone, Zoom, Google Meet or WhatsApp, from anywhere. Somewhere quiet where you won't be interrupted.</p>
+        <p><span class="font-semibold text-ink">How.</span> Most people close their eyes; you don't have to. Sit, lie down, whatever's comfortable.</p>
+        <p><span class="font-semibold text-ink">How long.</span> Some sessions are 20 or 30 minutes, others an hour or more. No hurry. Pauses are fine.</p>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-24 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-accent-600"></div>
-    
-    <!-- Animated shapes -->
-    <div class="absolute top-1/4 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-float"></div>
-    <div class="absolute bottom-0 left-1/4 w-64 h-64 bg-accent-400/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
-    
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="text-5xl md:text-6xl font-black text-white mb-6">
-        Ready to Experience the Neutral Zone?
-      </h2>
-      <p class="text-2xl text-white/90 mb-10 max-w-3xl mx-auto">
-        Your first 30-minute session is free. See for yourself what happens 
-        when you have actual space to look at what's there.
+  <!-- Not therapy -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10">
+    <h2 class="md:col-span-5 text-4xl sm:text-5xl leading-[1.08]">So is this therapy?</h2>
+    <div class="md:col-span-6 md:col-start-7 space-y-5 text-lg leading-relaxed text-ink/80">
+      <p>
+        No, and I'm not a therapist. It's an alternative to therapy. Therapy assumes you need something
+        you don't have. I don't think that's true. You already have what it takes to be free of whatever's bothering you;
+        you may just need some help finding it.
       </p>
-      <BookingButton 
-        type="free"
-        text="Book Your Free Trial Session"
-        className="group bg-white text-primary-700 px-12 py-6 rounded-full text-xl font-bold hover:bg-accent-400 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center" />
+      <p>
+        It isn't coaching either. A coach steers you toward goals and hands you strategies. I guide you
+        to look, and what you find and decide is yours.
+      </p>
+      <p class="text-base text-ink/65">
+        The Neutral Zone process is not therapy, counseling or medical treatment, and it isn't a
+        replacement for medical care if you need it. See the <a href="/disclaimer" class="underline underline-offset-4">disclaimer</a>.
+      </p>
+      <p>
+        <a href="/principles/no-altitude" class="font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-ink">Read the six rules I work by</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="bg-rust text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 md:flex md:items-end md:justify-between gap-10">
+      <h2 class="text-white text-4xl sm:text-6xl font-extrabold leading-[1.02] max-w-3xl text-balance">
+        Try it. It's free, and it's easier than you'd think.
+      </h2>
+      <div class="mt-8 md:mt-0 shrink-0">
+        <BookingButton type="free" text="Book your free session"
+          className="bg-paper text-ink px-7 py-4 text-lg font-semibold hover:bg-white transition-colors" />
+        <p class="mt-3 text-sm text-white/80">30 minutes. No obligation.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>

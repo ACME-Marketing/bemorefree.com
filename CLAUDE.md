@@ -28,7 +28,7 @@ Neutral Zone is NOT therapy. It's a completely non-directive, non-evaluative, an
 - **Framework:** Astro (static site generator)
 - **Styling:** Tailwind CSS only
 - **CMS:** Headless WordPress via GraphQL (already configured)
-- **Hosting:** Render.com (static site hosting)
+- **Hosting:** Hostinger, static files in `public_html` (see README "Deployment"; keep `es/` and `panamahq/` subdomain folders)
 - **Automation:** n8n at https://n8n.srv874889.hstgr.cloud
 - **Booking:** Direct Cal.com integration
 - **No Database:** This is a static site

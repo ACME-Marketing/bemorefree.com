@@ -22,7 +22,7 @@ This website serves as the primary digital presence for Be More Free, focusing o
 - **Framework:** Astro 4.x (Static Site Generator)
 - **Styling:** Tailwind CSS
 - **CMS:** Headless WordPress (via GraphQL)
-- **Hosting:** Render.com (static site hosting)
+- **Hosting:** Hostinger (static files in `public_html` of the bemorefree.com site)
 - **Automation:** n8n (https://n8n.srv874889.hstgr.cloud)
 - **Booking:** Direct Cal.com integration
 
@@ -84,7 +84,18 @@ Required environment variables (see `.env.example`):
 
 ## 🚢 Deployment
 
-The site is hosted on Render.com as a static site. Every push to `main` triggers a fresh `npm run build` and deploy—no backend services are required.
+The site is static files on Hostinger (WordPress Starter plan, site "bemorefree.com"). Pushing to GitHub does NOT deploy it.
+
+To deploy:
+1. `npm run build`, then zip the contents of `dist/` (include `.htaccess`): `cd dist && zip -qr -X ../bemorefree-site.zip . -x '.DS_Store'`
+2. hPanel → Websites → bemorefree.com → File manager → `public_html`
+3. Delete the old site files there, but **keep `es/`, `panamahq/` and `.private/`** (the es. and panamahq. subdomains live in those folders)
+4. Upload the zip, extract it into a folder, move that folder's contents up into `public_html`, delete the zip and empty folder
+5. Dashboard → Cache → Clear cache
+
+`public/.htaccess` is inherited by the subdomain folders, so every rule in it is limited to the bemorefree.com / www hosts. Keep it that way.
+
+The old WordPress site was moved (not deleted) to `wordpress-backup-2026-12-05/` next to `public_html` on 2026-12-05. Hostinger also has a manual backup from 2026-12-05 16:17.
 
 - **Production:** https://bemorefree.com (main branch)
 - **Staging:** TBD (develop branch)

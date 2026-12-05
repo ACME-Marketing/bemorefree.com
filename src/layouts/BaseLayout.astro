@@ -11,8 +11,8 @@ interface Props {
 
 const { 
   title, 
-  description = "Be More Free - Find your own answers with the Neutral Zone process. A radically different approach to personal transformation.", 
-  image = '/og-image.png',
+  description = "Stop fighting with your mind. The Neutral Zone process is an alternative to therapy: I ask questions, you have a look, and you decide when it's handled. Free 30-minute session.", 
+  image = '/images/bmf-logo-2014.png',
   type = 'website' 
 } = Astro.props;
 
@@ -47,14 +47,14 @@ const imageURL = new URL(image, Astro.site || 'https://bemorefree.com');
     <meta property="twitter:image" content={imageURL} />
     
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/images/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/images/bmf-icon.png" />
     
     <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
     
     <!-- Theme Color -->
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#F5F1E8" />
     
     <!-- Author -->
     <link rel="author" href="/humans.txt" />
@@ -76,9 +76,9 @@ const imageURL = new URL(image, Astro.site || 'https://bemorefree.com');
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "Be More Free",
-        "description": "Offering the Neutral Zone process - a radically different approach to personal transformation",
+        "description": "The Neutral Zone process: an alternative to therapy where you look for yourself and find your own answers.",
         "url": "https://bemorefree.com",
-        "logo": "https://bemorefree.com/favicon.svg",
+        "logo": "https://bemorefree.com/images/bmf-icon.png",
         "priceRange": "$150",
         "address": {
           "@type": "PostalAddress",
@@ -109,210 +109,92 @@ const imageURL = new URL(image, Astro.site || 'https://bemorefree.com');
     </script>
   </head>
   <body class="min-h-screen flex flex-col">
-    <!-- Navigation -->
-    <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-gray-200/50 z-50 transition-all duration-300">
-      <nav class="container mx-auto px-4">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] bg-white px-3 py-2">Skip to content</a>
+
+    <header class="sticky top-0 z-50 bg-paper/95 border-b border-ink/15">
+      <nav class="max-w-6xl mx-auto px-5 sm:px-8" aria-label="Main">
         <div class="flex justify-between items-center h-20">
-          <a href="/" class="flex items-center space-x-2 group">
-            <div class="w-10 h-10 bg-gradient-to-br from-primary-600 to-accent-500 rounded-xl flex items-center justify-center text-white font-black text-xl group-hover:shadow-lg transition-all duration-300">
-              BF
-            </div>
-            <span class="text-2xl font-bold text-gray-900">
-              Be More Free
-            </span>
+          <a href="/" class="flex items-center gap-3">
+            <img src="/images/bmf-icon.png" alt="" width="48" height="44" class="w-12 h-auto" />
+            <span class="font-serif text-2xl font-semibold tracking-tight text-rust">Be More Free</span>
           </a>
-          
-          <div class="hidden md:flex items-center space-x-8">
-            <a href="/about" class="text-gray-700 hover:text-primary-600 font-medium transition-colors relative group">
-              About
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a href="/neutral-zone" class="text-gray-700 hover:text-primary-600 font-medium transition-colors relative group">
-              The Process
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a href="/facilitator" class="text-gray-700 hover:text-primary-600 font-medium transition-colors relative group">
-              Facilitator
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a href="/services" class="text-gray-700 hover:text-primary-600 font-medium transition-colors relative group">
-              Services
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a href="/blog" class="text-gray-700 hover:text-primary-600 font-medium transition-colors relative group">
-              Blog
-              <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <BookingButton 
-              type="free"
-              text="Free Trial"
-              className="bg-gradient-to-r from-primary-600 to-accent-500 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 inline-flex items-center" />
+
+          <div class="hidden md:flex items-center gap-8 text-[15px]">
+            <a href="/neutral-zone" class="hover:underline underline-offset-4">How it works</a>
+            <a href="/facilitator" class="hover:underline underline-offset-4">About Wayne</a>
+            <a href="/services" class="hover:underline underline-offset-4">Sessions</a>
+            <BookingButton type="free" text="Book a free session" showArrow={false}
+              className="bg-ink text-paper px-5 py-2.5 font-medium hover:bg-rust transition-colors" />
           </div>
-          
-          <!-- Mobile menu button -->
-          <button class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" id="mobile-menu-button" aria-label="Toggle menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+          <button class="md:hidden p-2 -mr-2" id="mobile-menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
           </button>
         </div>
-        
-        <!-- Mobile menu -->
-        <div class="hidden md:hidden py-4 border-t border-gray-200" id="mobile-menu">
-          <div class="flex flex-col space-y-4">
-            <a href="/about" class="text-gray-700 hover:text-primary-600 font-medium transition-colors px-4 py-2">
-              About
-            </a>
-            <a href="/neutral-zone" class="text-gray-700 hover:text-primary-600 font-medium transition-colors px-4 py-2">
-              The Process
-            </a>
-            <a href="/facilitator" class="text-gray-700 hover:text-primary-600 font-medium transition-colors px-4 py-2">
-              Facilitator
-            </a>
-            <a href="/services" class="text-gray-700 hover:text-primary-600 font-medium transition-colors px-4 py-2">
-              Services
-            </a>
-            <a href="/blog" class="text-gray-700 hover:text-primary-600 font-medium transition-colors px-4 py-2">
-              Blog
-            </a>
-            <BookingButton 
-              type="free"
-              text="Free Trial"
-              className="bg-gradient-to-r from-primary-600 to-accent-500 text-white px-6 py-3 rounded-full font-semibold text-center mx-4 inline-flex items-center justify-center" />
+
+        <div class="hidden md:hidden pb-6 border-t border-ink/15" id="mobile-menu">
+          <div class="flex flex-col pt-2 text-lg">
+            <a href="/neutral-zone" class="py-3 border-b border-ink/10">How it works</a>
+            <a href="/facilitator" class="py-3 border-b border-ink/10">About Wayne</a>
+            <a href="/services" class="py-3 border-b border-ink/10">Sessions</a>
+            <a href="/about" class="py-3 border-b border-ink/10">About Be More Free</a>
+            <BookingButton type="free" text="Book a free session" showArrow={false}
+              className="mt-5 bg-rust text-white px-6 py-3 font-semibold text-center" />
           </div>
         </div>
       </nav>
     </header>
 
-    <!-- Main Content (add padding-top to account for fixed header) -->
-    <main class="flex-grow pt-20">
+    <main id="main" class="flex-grow">
       <slot />
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gradient-to-br from-gray-900 to-gray-800 text-gray-300">
-      <div class="container mx-auto px-4 py-16">
-        <div class="grid md:grid-cols-4 gap-8 mb-12">
-          <!-- Brand -->
-          <div>
-            <div class="flex items-center space-x-2 mb-4">
-              <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-accent-400 rounded-xl flex items-center justify-center text-white font-black text-xl">
-                BF
-              </div>
-              <span class="text-2xl font-bold text-white">
-                Be More Free
-              </span>
-            </div>
-            <p class="text-sm text-gray-400">
-              Find your own answers using the Neutral Zone process—a radically 
-              different approach to personal transformation.
-            </p>
+    <footer class="border-t border-ink/15">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 text-sm text-ink/70">
+        <div class="grid gap-10 md:grid-cols-4">
+          <div class="md:col-span-2">
+            <a href="/" class="flex items-center gap-2">
+              <img src="/images/bmf-icon.png" alt="" width="32" height="30" class="w-8 h-auto" />
+              <span class="font-serif text-lg text-rust">Be More Free</span>
+            </a>
+            <p class="mt-4 max-w-sm leading-relaxed">Find out who you really are. I'll help you look, and nothing more.</p>
           </div>
-          
-          <!-- Explore -->
-          <div>
-            <h3 class="text-white font-semibold mb-4 text-lg">Explore</h3>
-            <ul class="space-y-3 text-sm">
-              <li><a href="/about" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                About Be More Free
-              </a></li>
-              <li><a href="/neutral-zone" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                The Neutral Zone Process
-              </a></li>
-              <li><a href="/facilitator" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                Our Facilitator
-              </a></li>
-              <li><a href="/blog" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                Blog
-              </a></li>
+          <nav aria-label="Explore">
+            <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink mb-4">Explore</h2>
+            <ul class="space-y-2.5">
+              <li><a href="/neutral-zone" class="hover:underline">How it works</a></li>
+              <li><a href="/facilitator" class="hover:underline">About Wayne</a></li>
+              <li><a href="/about" class="hover:underline">About Be More Free</a></li>
+              <li><a href="/services" class="hover:underline">Sessions</a></li>
             </ul>
-          </div>
-          
-          <!-- Sessions -->
-          <div>
-            <h3 class="text-white font-semibold mb-4 text-lg">Sessions</h3>
-            <ul class="space-y-3 text-sm">
-              <li><a href="/services" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                All Services
-              </a></li>
-              <li><a href="/booking/free-trial" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                Free 30-Minute Trial
-              </a></li>
-              <li><a href="/neutral-zone#what-to-expect" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                What to Expect
-              </a></li>
+          </nav>
+          <nav aria-label="Legal">
+            <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink mb-4">The fine print</h2>
+            <ul class="space-y-2.5">
+              <li><a href="/disclaimer" class="hover:underline">Disclaimer</a></li>
+              <li><a href="/privacy" class="hover:underline">Privacy</a></li>
+              <li><a href="/terms" class="hover:underline">Terms</a></li>
             </ul>
-          </div>
-          
-          <!-- Legal -->
-          <div>
-            <h3 class="text-white font-semibold mb-4 text-lg">Legal</h3>
-            <ul class="space-y-3 text-sm">
-              <li><a href="/privacy" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                Privacy Policy
-              </a></li>
-              <li><a href="/terms" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                Terms of Service
-              </a></li>
-              <li><a href="/disclaimer" class="hover:text-white transition-colors flex items-center group">
-                <span class="mr-2 text-accent-400 group-hover:translate-x-1 transition-transform">→</span>
-                Disclaimer
-              </a></li>
-            </ul>
-          </div>
+          </nav>
         </div>
-        
-        <div class="border-t border-gray-700 pt-8">
-          <div class="bg-gradient-to-r from-primary-900/20 to-accent-900/20 rounded-xl p-6 mb-8 border border-gray-700">
-            <p class="text-center text-sm font-medium text-gray-300">
-              <span class="text-accent-400">⚡</span> 
-              <strong>Not therapy or medical treatment.</strong> 
-              The Neutral Zone process is a non-directive exploration method.
-              <span class="text-accent-400">⚡</span>
-            </p>
-          </div>
-          
-          <p class="text-sm text-center text-gray-500">
-            &copy; {new Date().getFullYear()} Be More Free. All rights reserved.
-          </p>
-        </div>
+        <p class="mt-12 pt-8 border-t border-ink/15 max-w-3xl leading-relaxed">
+          The Neutral Zone process is not therapy, counseling or medical treatment, and Wayne is not a
+          licensed therapist or psychologist. No specific outcome is promised. Sessions are confidential
+          but not covered by HIPAA.
+          &copy; {new Date().getFullYear()} Be More Free.
+        </p>
       </div>
     </footer>
 
     <script>
-      // Mobile menu toggle with smooth animation
-      const mobileMenuButton = document.getElementById('mobile-menu-button');
-      const mobileMenu = document.getElementById('mobile-menu');
-      
-      if (mobileMenuButton && mobileMenu) {
-        mobileMenuButton.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
-        });
-      }
-      
-      // Add scroll effect to header
-      let lastScroll = 0;
-      const header = document.querySelector('header');
-      
-      window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-        
-        if (currentScroll > 100) {
-          header?.classList.add('shadow-lg');
-        } else {
-          header?.classList.remove('shadow-lg');
-        }
-        
-        lastScroll = currentScroll;
+      const button = document.getElementById('mobile-menu-button');
+      const menu = document.getElementById('mobile-menu');
+      button?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('hidden') === false;
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       });
     </script>
   </body>

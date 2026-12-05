@@ -42,7 +42,7 @@
 - [✓] Add "What Happens in a Session" section
 - [ ] Build facilitator profile page with photo
 - [✓] Add facilitator philosophy section
-- [✓] Include "Licensed Psychedelic Facilitator" credential
+- [🚫] Facilitator credential line removed from site (2026-12-05, Wayne)
 - [✓] Create "Is This Right for You?" self-assessment
 - [✓] Add clear CTAs to book throughout pages
 - [✓] Implement breadcrumb navigation
@@ -254,6 +254,25 @@
   - [✓] Disclaimer (/disclaimer)
 - [✓] All legal pages emphasize "not therapy" positioning and include Cal.com CTAs
 - [✓] Update ALL page bottom CTAs to use Cal.com integration
+
+## Redesign: Human Look & Wayne's Voice (2026-12-05)
+- [✓] Replace AI-template look (gradients, emoji icons, hover-zoom cards) with editorial design: paper/ink/rust palette, Fraunces + Public Sans
+- [✓] Restore original 2014 Be More Free logo (head + spiral); new favicon and default share image
+- [✓] Rewrite all pages in Wayne's voice (sources: old bemorefree.com via Internet Archive, ~/Development/Idenics client-intro/FAQ)
+- [✓] Use Wayne's photo (resized to 250 KB) on homepage, About Wayne, free session page
+- [✓] Fix thank-you page booking button (pointed at wrong Cal.com link)
+- [ ] Wayne to confirm: meeting methods (phone, Zoom, Google Meet, WhatsApp)
+- [ ] Wayne to confirm: "$150 per 60 minutes, booked in 5-hour blocks" wording on Sessions page
+- [ ] Wayne to confirm: Duval County governing-law wording and info@bemorefree.com on Disclaimer (copied from Terms); consider "State of Florida"
+- [ ] Legal pages: replace auto-generated "Effective date" (build date) with a fixed date
+- [✓] Blog ("Writing") taken off the site for now: links removed, pages moved to src/pages/_blog-disabled/ (rename back to src/pages/blog/ to restore)
+- [ ] Remove self-serving aggregateRating from LocalBusiness structured data (against Google guidelines)
+- [ ] Mobile pass on real devices
+- [ ] Update CLAUDE.md philosophy: facilitator guides the looking, never directs what is found
+
+## Hosting / DNS (2026-12-05)
+- [ ] bemorefree.com DNS points at Hostinger (old WordPress, broken HTTPS); point apex + www at Render (bemorefree-com.onrender.com) after redesign is approved
+- [ ] Ask Comcast/Xfinity Advanced Security to unblock bemorefree.com once the site is back on Render
 
 ## Task Status Key
 - [ ] Not started

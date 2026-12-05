@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingButton from '../../components/BookingButton.astro';
+import { graphQLClient, gql } from '../../lib/graphql';
+import { normalizeSlug, formatDate, calculateReadingTime } from '../../lib/utils.js';
+
+const GET_POSTS = gql`
+  query GetPosts {
+    posts(first: 100, where: { tagSlugIn: ["bemorefree", "all"] }) {
+      nodes {
+        title
+        uri
+        excerpt
+        content
+        date
+        featuredImage {
+          node {
+            sourceUrl
+            altText
+            mediaDetails {
+              width
+              height
+            }
+          }
+        }
+        tags {
+          nodes {
+            name
+            slug
+          }
+        }
+      }
+    }
+  }
+`;
+
+let posts = [];
+try {
+  const data = await graphQLClient.request(GET_POSTS);
+  posts = data.posts.nodes;
+} catch (error) {
+  console.error("Error fetching posts:", error);
+}
+---
+
+<BaseLayout title="Writing | Be More Free" description="Short pieces by Wayne Sheppard on looking for yourself, the Neutral Zone process, and why being told what to do so rarely helps.">
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 md:pt-20 md:pb-16">
+    <h1 class="font-serif text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.02]">Writing</h1>
+    <p class="mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl text-ink/80">
+      Odds and ends on looking for yourself, how a session goes, and why being told
+      what to do so rarely helps.
+    </p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 md:pb-28">
+    {posts.length > 0 ? (
+      <ul class="grid md:grid-cols-2 gap-x-14 border-t border-ink/20">
+        {posts.map((post) => {
+          const postSlug = normalizeSlug(post.uri);
+          const postDate = formatDate(post.date);
+          const readingTime = calculateReadingTime(post.content || post.excerpt || '');
+
+          return (
+            <li class="border-b border-ink/20">
+              <article class="group py-8">
+                {post.featuredImage && post.featuredImage.node && (
+                  <a href={`/blog/${postSlug}`} class="block aspect-video overflow-hidden mb-6" tabindex="-1" aria-hidden="true">
+                    <img
+                      src={post.featuredImage.node.sourceUrl}
+                      alt=""
+                      width={post.featuredImage.node.mediaDetails.width}
+                      height={post.featuredImage.node.mediaDetails.height}
+                      loading="lazy"
+                      class="w-full h-full object-cover"
+                    />
+                  </a>
+                )}
+                <p class="text-sm text-ink/60">
+                  <time datetime={post.date}>{postDate}</time>
+                  <span aria-hidden="true"> · </span>
+                  <span>{readingTime} min read</span>
+                  {post.tags && post.tags.nodes.length > 0 && (
+                    <>
+                      <span aria-hidden="true"> · </span>
+                      <span class="text-rust">{post.tags.nodes[0].name}</span>
+                    </>
+                  )}
+                </p>
+                <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-semibold leading-snug">
+                  <a href={`/blog/${postSlug}`} class="group-hover:underline underline-offset-4 decoration-2 decoration-rust">
+                    {post.title}
+                  </a>
+                </h2>
+                {post.excerpt && (
+                  <div class="mt-3 text-ink/75 leading-relaxed" set:html={post.excerpt} />
+                )}
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <div class="border-t border-ink/20 pt-10 max-w-2xl">
+        <h2 class="font-serif text-3xl font-semibold">Nothing here yet.</h2>
+        <p class="mt-4 text-lg text-ink/75 leading-relaxed">
+          I'm working on it. In the meantime, the quickest way to find out what this is
+          about is to try it.
+        </p>
+        <div class="mt-8">
+          <BookingButton type="free" text="Book your free 30-minute session"
+            className="bg-rust text-white px-7 py-4 text-lg font-semibold hover:bg-rust-dark transition-colors" />
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>

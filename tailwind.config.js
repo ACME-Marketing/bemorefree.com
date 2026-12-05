@@ -6,71 +6,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Primary brand colors - vibrant blue
+        // Brand palette, taken from the original 2014 Be More Free logo.
+        ink: '#1F1C18',      // body text, dark bands
+        paper: '#F5F1E8',    // page background
+        sand: '#EDE6D8',     // alternate section background
+        rust: {
+          DEFAULT: '#B0352E', // logo wordmark red: buttons, links, accents
+          dark: '#8F2A24',    // hover
+        },
+        ember: '#E0622E',    // logo orange: small accents on dark backgrounds only
+
+        // Legacy scales remapped onto the brand so any leftover primary-*/accent-*
+        // classes stay on-palette instead of blue/orange.
         primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          50: '#FBF1EF', 100: '#F5DDD9', 200: '#EBB9B2', 300: '#DC8E84', 400: '#C9625A',
+          500: '#B0352E', 600: '#B0352E', 700: '#8F2A24', 800: '#6E211C', 900: '#4D1714',
         },
-        // Accent colors - warm coral/orange
         accent: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
-        },
-        // Neutral grays for clean, professional look
-        neutral: {
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#e5e5e5',
-          300: '#d4d4d4',
-          400: '#a3a3a3',
-          500: '#737373',
-          600: '#525252',
-          700: '#404040',
-          800: '#262626',
-          900: '#171717',
+          50: '#FDF3EE', 100: '#FBE3D6', 200: '#F5C3A9', 300: '#EE9D77', 400: '#E77C4D',
+          500: '#E0622E', 600: '#C44F20', 700: '#9F3F19', 800: '#7A3013', 900: '#55210D',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['"Public Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       container: {
         center: true,
         padding: {
-          DEFAULT: '1rem',
+          DEFAULT: '1.25rem',
           sm: '2rem',
-          lg: '4rem',
-          xl: '5rem',
-        },
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'mesh-gradient': 'linear-gradient(to bottom right, #2563eb, #7c3aed, #db2777)',
-      },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
         },
       },
     },

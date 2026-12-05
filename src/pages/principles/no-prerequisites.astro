@@ -1,392 +1,126 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingButton from '../../components/BookingButton.astro';
+
+const rules = [
+  { n: '01', title: 'No one has altitude over you', slug: 'no-altitude' },
+  { n: '02', title: 'Your words are the truth', slug: 'truth' },
+  { n: '03', title: 'Hours, not years', slug: 'hours-not-years' },
+  { n: '04', title: 'No advice. None.', slug: 'find-answers' },
+  { n: '05', title: 'Anything personal', slug: 'complete-acceptance' },
+  { n: '06', title: 'No labels, no forms', slug: 'no-prerequisites' },
+];
+const others = rules.filter((r) => r.slug !== 'no-prerequisites');
+
+const openings = [
+  [
+    { who: 'Me', line: 'What would you like to take up today?' },
+    { who: 'You', line: "I don't really know. I'm just... stuck somehow." },
+    { who: 'Me', line: 'Where did that "stuck somehow" begin?' },
+  ],
+  [
+    { who: 'You', line: "I don't really believe this will work, but..." },
+    { who: 'Me', line: "You don't believe this will work. That's okay. Is that something you'd like to look at, or is there something else?" },
+  ],
+  [
+    { who: 'You', line: "I had this dream last night and I can't stop thinking about it." },
+    { who: 'Me', line: 'Is "can\'t stop thinking about it" something you\'d like to look at today?' },
+  ],
+];
 ---
 
-<BaseLayout title="No Prerequisites - Be More Free">
-  <!-- Hero Section -->
-  <section class="relative py-22 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
-    
-    <!-- Decorative elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-accent-200/20 to-transparent rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-primary-200/20 to-transparent rounded-full blur-3xl"></div>
-    
-    <div class="container mx-auto px-4 relative z-10">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="text-6xl mb-6">🚀</div>
-        <h1 class="text-5xl md:text-6xl font-black text-gray-900 mb-8 leading-tight">
-          No <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-500">Prerequisites</span>
-        </h1>
-        <p class="text-2xl text-gray-700 mb-6 leading-relaxed">
-          No forms, no diagnosis, no 'therapeutic relationship' to build. Just start looking.
-        </p>
-        <nav class="text-primary-600 hover:text-primary-700 transition-colors">
-          <a href="/booking/free-trial" class="inline-flex items-center">
-            ← Back 
-          </a>
-        </nav>
-      </div>
-    </div>
-  </section>
+<BaseLayout
+  title="No Labels, No Forms | Be More Free"
+  description="No diagnosis, no intake paperwork, no months of getting to know each other. You name what you'd like to take up, and we start.">
 
-  <!-- Main Content -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 max-w-4xl">
-      <!-- Core Principle -->
-      <div class="mb-16">
-        <h2 class="text-4xl font-black mb-8 text-gray-900">
-          The Barriers Most Approaches Create
-        </h2>
-        
-        <div class="bg-gradient-to-br from-primary-50 to-accent-50 rounded-2xl p-8 mb-8">
-          <p class="text-xl text-gray-700 mb-6 leading-relaxed">
-            Traditional therapy and coaching often begin with extensive prerequisites: 
-            intake forms, assessments, history-taking, diagnosis, goal-setting, and 
-            relationship-building. You might spend weeks establishing a "framework" 
-            before any real exploration begins.
-          </p>
-          
-          <p class="text-xl text-gray-700 leading-relaxed">
-            The Neutral Zone operates differently: you can begin examining your material 
-            immediately. No preparation required, no relationship to build, no credentials 
-            to establish. You simply start looking at whatever you want to take up.
-          </p>
-        </div>
-      </div>
-
-      <!-- Typical Prerequisites -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          What You Usually Have to Do First
-        </h3>
-        
-        <div class="grid gap-6">
-          <div class="bg-gradient-to-br from-red-50 to-orange-50 border border-red-200 rounded-xl p-6">
-            <h4 class="text-xl font-semibold mb-4 text-red-900 flex items-center">
-              <span class="text-red-500 mr-3 text-2xl">📋</span>
-              Standard Prerequisites
-            </h4>
-            <ul class="space-y-3 text-gray-700 grid md:grid-cols-2 gap-3">
-              <li>• Complete extensive intake forms</li>
-              <li>• Provide detailed history</li>
-              <li>• Receive assessment or diagnosis</li>
-              <li>• Set treatment goals</li>
-              <li>• Build therapeutic rapport</li>
-              <li>• Learn their approach/methodology</li>
-              <li>• Establish "ground rules"</li>
-              <li>• Schedule regular appointments</li>
-              <li>• Commit to the process</li>
-              <li>• Be "ready" for change</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- What No Prerequisites Means -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          What "No Prerequisites" Actually Means
-        </h3>
-        
-        <div class="space-y-6">
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🎯</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">Start Immediately</h4>
-                <p class="text-gray-700">
-                  Your first session can begin with "What would you like to look at today?" 
-                  No background required, no setup needed.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">📝</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">No Forms or Assessments</h4>
-                <p class="text-gray-700">
-                  You don't need to document your problems, rate your symptoms, 
-                  or categorize your issues before you can begin exploring.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🤝</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">No Relationship Building</h4>
-                <p class="text-gray-700">
-                  The neutral space itself creates safety. You don't need to spend 
-                  sessions getting comfortable with the facilitator.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🎯</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">No Goals or Outcomes</h4>
-                <p class="text-gray-700">
-                  You don't need to know what you want to achieve or where you 
-                  want to go. You can simply explore what's there, and it will naturally take you where you need to be.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-6">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🚫</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">No Readiness Required</h4>
-                <p class="text-gray-700">
-                  You don't need to be "ready to change" or committed to a process. 
-                  You can be uncertain, skeptical, or just curious.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Examples of How This Works -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          How Sessions Can Begin
-        </h3>
-        
-        <div class="space-y-8">
-          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6">
-            <h4 class="text-lg font-semibold mb-4 text-blue-900">
-              Example: First Session, No Context
-            </h4>
-            <div class="space-y-3">
-              <p class="text-gray-700 italic">
-                <strong>Facilitator:</strong> "What would you like to take up today?"
-              </p>
-              <p class="text-gray-700 italic">
-                <strong>You:</strong> "I don't really know. I'm just... stuck somehow."
-              </p>
-              <p class="text-gray-700 italic">
-                <strong>Facilitator:</strong> "Where did that 'stuck somehow' begin?"
-              </p>
-              <p class="text-gray-700">
-                <em>And you begin exploring immediately—no background needed.</em>
-              </p>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6">
-            <h4 class="text-lg font-semibold mb-4 text-blue-900">
-              Example: Starting with Skepticism
-            </h4>
-            <div class="space-y-3">
-              <p class="text-gray-700 italic">
-                <strong>You:</strong> "I don't really believe this will work, but..."
-              </p>
-              <p class="text-gray-700 italic">
-                <strong>Facilitator:</strong> "You don't believe this will work. That's ok. Is that something you would like to look at, or is there somthing else?"
-              </p>
-              <p class="text-gray-700">
-                <em>Your skepticism becomes part of what you explore—no need to overcome it first.</em>
-              </p>
-            </div>
-          </div>
-          
-          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6">
-            <h4 class="text-lg font-semibold mb-4 text-blue-900">
-              Example: Starting in the Middle
-            </h4>
-            <div class="space-y-3">
-              <p class="text-gray-700 italic">
-                <strong>You:</strong> "I had this dream last night and I can't stop thinking about it."
-              </p>
-              <p class="text-gray-700 italic">
-                <strong>Facilitator:</strong> "You can't stop thinking about it. Is 'can't stop thinking about it' something you'd like to look at today?"
-              </p>
-              <p class="text-gray-700">
-                <em>No context needed about your dream history or what dreams "mean"—you dive right in.</em>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Why This Matters -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          Why No Prerequisites Creates Better Results
-        </h3>
-        
-        <div class="space-y-6">
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">⚡</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">Immediate Access to What Matters</h4>
-                <p class="text-gray-700">
-                  You can go directly to what's alive for you right now, rather than 
-                  what someone else thinks you should explore.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🎭</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">No Performance of Problems</h4>
-                <p class="text-gray-700">
-                  You don't need to present yourself as sick, damaged, or needing help. 
-                  You can simply be whoever you are in this moment.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🌊</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">Natural Unfolding</h4>
-                <p class="text-gray-700">
-                  Without predetermined structures, your exploration can follow its 
-                  own natural flow and discover what's actually there.
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-300 transition-colors">
-            <div class="flex items-start space-x-4">
-              <span class="text-3xl">🚪</span>
-              <div>
-                <h4 class="text-xl font-semibold mb-2">Lower Barrier to Entry</h4>
-                <p class="text-gray-700">
-                  When you're curious about something or going through something, 
-                  you can explore it immediately—no commitment or preparation required.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- What This Doesn't Mean -->
-      <div class="mb-16">
-        <h3 class="text-3xl font-bold mb-8 text-gray-900">
-          What This Doesn't Mean
-        </h3>
-        
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-8">
-          <p class="text-lg text-gray-700 mb-6 leading-relaxed">
-            "No prerequisites" doesn't mean the process is casual or unprofessional. 
-            It doesn't mean anyone can facilitate or that there's no skill involved 
-            in creating and maintaining neutral space.
-          </p>
-          
-          <p class="text-lg text-gray-700 mb-6 leading-relaxed">
-            It means the barriers that usually exist between you and exploring your 
-            own material are removed. You don't need permission, preparation, or 
-            credentials to look at your own experience.
-          </p>
-          
-          <p class="text-lg text-gray-700 leading-relaxed">
-            The facilitator still maintains professional boundaries and creates the 
-            neutral space. But you don't need to qualify for that space or prove 
-            you're ready for it—it's available to you immediately.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Related Principles -->
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4 max-w-4xl">
-      <h3 class="text-2xl font-bold mb-8 text-center text-gray-900">
-        Other Neutral Zone Principles
-      </h3>
-      
-      <div class="grid md:grid-cols-2 gap-4">
-        <a href="/principles/no-altitude" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">🎯</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">No One Has Altitude Over You</h4>
-              <p class="text-sm text-gray-600">You explore what YOU want to explore</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/truth" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">💯</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Everything You Say is Truth</h4>
-              <p class="text-sm text-gray-600">Your experience is valid, period</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/hours-not-years" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">⚡</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Hours, Not Years</h4>
-              <p class="text-sm text-gray-600">Address what's actually there</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/find-answers" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">🧭</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Find Your Own Answers</h4>
-              <p class="text-sm text-gray-600">Your wisdom emerges with space</p>
-            </div>
-          </div>
-        </a>
-        
-        <a href="/principles/complete-acceptance" class="bg-white rounded-xl p-4 border border-gray-200 hover:border-primary-300 hover:shadow-lg transition-all group">
-          <div class="flex items-center space-x-3">
-            <span class="text-2xl">🤝</span>
-            <div>
-              <h4 class="font-semibold group-hover:text-primary-600 transition-colors">Complete Acceptance</h4>
-              <p class="text-sm text-gray-600">Examine all parts without judgment</p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="py-24 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-accent-600"></div>
-    
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
-        Ready to Start Looking?
-      </h2>
-      <p class="text-xl text-white/90 mb-10 max-w-3xl mx-auto">
-        Your first 30-minute Neutral Zone session is free. No forms, no commitment, 
-        no preparation required. Just start exploring.
+  <!-- Intro -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-24">
+    <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">Rule 06 of 06</p>
+    <h1 class="font-serif text-[2.6rem] leading-[1.04] sm:text-6xl font-extrabold tracking-tight text-balance max-w-4xl">
+      No labels, no forms
+    </h1>
+    <div class="mt-8 max-w-3xl space-y-5 text-lg sm:text-xl leading-relaxed text-ink/80">
+      <p>
+        No diagnosis, no intake paperwork, no months of getting to know each other. You name it,
+        and we start.
       </p>
-      <BookingButton 
-        type="free"
-        text="Book Your Free Trial Session"
-        className="group bg-white text-primary-700 px-12 py-6 rounded-full text-xl font-bold hover:bg-accent-400 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center" />
+      <p>
+        You don't need a label for what's going on. You don't need to know what you want to get out
+        of it. You don't even need to believe this will work. Skeptical is fine. Curious is fine.
+      </p>
+      <p>
+        I'm not a therapist and this isn't therapy, so there's nothing to assess. Your first
+        session is free, 30 minutes, by phone or video, and it starts with one question: what would
+        you like to take up?
+      </p>
+    </div>
+  </section>
+
+  <!-- How sessions start -->
+  <section class="border-y border-ink/15 bg-sand">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">How a session can start</h2>
+        <p class="mt-5 text-lg text-ink/75 leading-relaxed">
+          No background, no context. Wherever you are when we begin is a fine place to start.
+        </p>
+      </div>
+      <div class="md:col-span-7 md:col-start-6 space-y-10">
+        {openings.map((exchange) => (
+          <dl class="border-l-2 border-rust pl-5 space-y-3">
+            {exchange.map((turn) => (
+              <div class="flex gap-4">
+                <dt class="w-12 shrink-0 text-sm font-semibold tracking-[0.14em] uppercase text-rust pt-1">{turn.who}</dt>
+                <dd class="font-serif text-xl leading-snug">{turn.line}</dd>
+              </div>
+            ))}
+          </dl>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What you don't need -->
+  <section class="max-w-3xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <h2 class="font-serif text-4xl font-semibold tracking-tight">What you don't need to bring</h2>
+    <p class="mt-6 text-lg leading-relaxed text-ink/80">
+      A diagnosis. A history. A rating from one to ten. A goal. Proof that you're "ready." A
+      promise to come back next week. If any of that turns up anyway, fine, we can look at it.
+    </p>
+    <p class="mt-5 text-lg leading-relaxed text-ink/80">
+      None of this means it's casual. There's skill in asking the right question and keeping my
+      own ideas out of your answers. You just don't have to qualify for it.
+    </p>
+  </section>
+
+  <!-- More rules -->
+  <section class="border-t border-ink/15">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-8">
+      <h2 class="md:col-span-4 font-serif text-3xl font-semibold tracking-tight">More of how I work</h2>
+      <ul class="md:col-span-7 md:col-start-6 border-t border-ink/20">
+        {others.map((r) => (
+          <li class="border-b border-ink/20">
+            <a href={`/principles/${r.slug}`} class="group flex gap-6 py-5">
+              <span class="font-serif text-xl text-rust tabular-nums w-8 shrink-0">{r.n}</span>
+              <span class="font-serif text-xl font-semibold group-hover:underline underline-offset-4 decoration-2 decoration-rust">{r.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="bg-rust text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 md:flex md:items-end md:justify-between gap-10">
+      <h2 class="text-white font-serif text-4xl sm:text-6xl font-extrabold leading-[1.02] tracking-tight max-w-3xl text-balance">
+        You name it, and we start.
+      </h2>
+      <div class="mt-8 md:mt-0 shrink-0">
+        <BookingButton type="free" text="Book your free session"
+          className="bg-paper text-ink px-7 py-4 text-lg font-semibold hover:bg-white transition-colors" />
+        <p class="mt-3 text-sm text-white/80">30 minutes. Free. No forms.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>

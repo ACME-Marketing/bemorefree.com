@@ -273,7 +273,7 @@
 ## Hosting / DNS (2026-12-05)
 - [✓] Deployed redesign to Hostinger public_html (2026-12-05); SSL reinstalled and active; old WordPress moved to wordpress-backup-2026-12-05/
 - [ ] Suspend the unused Render service (bemorefree-com.onrender.com)
-- [ ] Ebook form has no submission handler since leaving Netlify; signups are not delivered
+- [🚫] Ebook page and signup form removed (no ebook exists); /ebook redirects home; thank-you page reworded for bookings (2026-12-05)
 - [ ] Ask Comcast/Xfinity Advanced Security to unblock bemorefree.com once the site is back on Render
 
 ## Task Status Key

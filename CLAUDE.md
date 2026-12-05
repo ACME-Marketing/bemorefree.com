@@ -153,7 +153,7 @@ Every page should reinforce:
 
 ### n8n Webhooks:
 - WordPress post publish → Render deploy
-- Contact form → Email ebook
+- Contact form → Email ebook (removed 2026-12-05: no ebook page)
 - Booking confirmation → TBD
 
 ## Testing Checklist

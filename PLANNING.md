@@ -84,7 +84,7 @@ Build a high-performance, SEO-optimized static website that converts visitors se
   - Types: 30-min free, 60-min paid
 
 ### Hosting & Deployment
-- **Render** - Static site hosting with Git-based builds
+- **Hostinger** - Static files uploaded to `public_html` (manual deploy; see README)
   - Build command: `npm run build`
   - Publish directory: `dist/`
   - Deploys: Triggered automatically on updates to the default branch
@@ -150,7 +150,7 @@ RENDER_DEPLOY_HOOK_URL=https://api.render.com/deploy/srv-xxx?key=yyy  # optional
 ```
 
 ### External Accounts Needed
-1. **Render** - Static hosting account connected to GitHub
+1. **Hostinger** - Hosting account (WordPress Starter plan) serving bemorefree.com
 2. **Cal.com** - Account with API access
 3. **Google** - Analytics, Search Console, Business Profile
 4. **WordPress** - Existing, with GraphQL plugin
@@ -195,7 +195,7 @@ npm run preview
 ## Security Considerations
 - **No Client Secrets**: All API calls at build time
 - **Form Validation**: Client and n8n-side
-- **Headers**: Configure security headers via Render static hosting or upstream CDN
+- **Headers**: Redirects and headers via `public/.htaccess` (scoped to the main domain)
 - **HTTPS**: Enforced everywhere
 - **Data**: No PII stored in Git
 

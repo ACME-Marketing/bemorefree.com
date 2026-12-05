@@ -1,0 +1,21 @@
+# Be More Free: static Astro site on Hostinger (LiteSpeed).
+# NOTE: this folder also contains the es/ and panamahq/ subdomain folders, and
+# rules here are inherited by them. Every rewrite below is limited to the
+# bemorefree.com / www.bemorefree.com hosts so the subdomains are unaffected.
+
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http:// or www. -> https://bemorefree.com (main domain only)
+  RewriteCond %{HTTP_HOST} ^(www\.)?bemorefree\.com$ [NC]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://bemorefree.com%{REQUEST_URI} [L,R=301]
+
+  # Old WordPress blog/admin addresses -> homepage (main domain only)
+  RewriteCond %{HTTP_HOST} ^(www\.)?bemorefree\.com$ [NC]
+  RewriteRule ^(blog|wp-admin|wp-login\.php)(/.*)?$ / [L,R=301]
+</IfModule>

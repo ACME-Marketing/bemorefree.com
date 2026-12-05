@@ -1,16 +1,13 @@
 {
-  "name": "Be More Free - Alternative to Traditional Therapy",
+  "name": "Be More Free",
   "short_name": "Be More Free",
-  "description": "Find your own answers with the Neutral Zone process - a radically different approach to personal transformation.",
+  "description": "Stop fighting with your mind. The Neutral Zone process: I ask questions, you have a look.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "background_color": "#F5F1E8",
+  "theme_color": "#F5F1E8",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
+    { "src": "/images/bmf-icon.png", "sizes": "240x222", "type": "image/png" },
+    { "src": "/images/favicon-64.png", "sizes": "64x59", "type": "image/png" }
   ]
 }

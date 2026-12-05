@@ -1,31 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BookingButton from '../components/BookingButton.astro';
 ---
 
 <BaseLayout
   title="Thanks | Be More Free"
-  description="Your free ebook is on its way."
+  description="Thanks for booking a session with Be More Free."
 >
   <section class="max-w-3xl mx-auto px-5 sm:px-8 py-20 md:py-28">
-    <p class="text-sm font-semibold tracking-[0.14em] uppercase text-rust mb-6">Got it</p>
     <h1 class="font-serif text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.02]">
-      Thanks. Check your inbox.
+      Thanks. See you soon.
     </h1>
     <div class="mt-7 space-y-5 text-lg leading-relaxed text-ink/80">
       <p>
-        Your free ebook is on its way. Give it a few minutes, and if it hasn't shown up,
-        have a look in your spam or promotions folder.
+        You'll get a confirmation email with the time and how we'll connect. If it hasn't
+        shown up in a few minutes, check your spam or promotions folder.
       </p>
       <p>
-        Reading about it is one thing. If you'd rather find out what a session is like,
-        the first 30 minutes are free.
+        There's nothing to prepare. Just have something in mind you'd like to change, and be
+        somewhere quiet where you won't be interrupted.
       </p>
     </div>
-    <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-      <BookingButton type="free" text="Book your free 30-minute session"
-        className="bg-rust text-white px-7 py-4 text-lg font-semibold hover:bg-rust-dark transition-colors" />
+    <p class="mt-9">
       <a href="/neutral-zone" class="font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-ink">How a session works</a>
-    </div>
+    </p>
   </section>
 </BaseLayout>
